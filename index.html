@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyHeartRisk 90 Hari</title>
+<link rel="icon" href="assets/mhr_heart.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, clinical, kind — a health-programme leaflet that also works as a data desk.
+   IDEA: a clinic appointment card + the 90-day route a participant walks after NADI screening.
+   PICTURE: the 90-day route drawn as a path of stops, with a WhatsApp bubble example.
+   COLOUR/TYPE: heart crimson band, white ground, teal for "done"; Plus Jakarta Sans + Inter.
+   LAYOUT: band with route, tabs (Pesakit / Klinisyen / Borang / Analisis), one calm column. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#13111a);--ink:light-dark(#1c1633,#f0edf7);--mute:light-dark(#5f5874,#b7b0c8);
+--band:light-dark(#2e1a6e,#24154f);--bandink:#f5f2ff;--blush:light-dark(#fde6ea,#2a1a2a);--red:light-dark(#c8102e,#ff6b80);--pink:light-dark(#fbd6dd,#2b1622);
+--line:light-dark(#ead9dc,#3a2a2e);--ok:light-dark(#0f766e,#5fd4c4);--warn:light-dark(#b45309,#f6b26b);
+--card:light-dark(#ffffff,#1d1619);--wa:light-dark(#e7f6e3,#1f3a2a);--focus:#e0506a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(30px,4.6vw,48px);font-weight:800}h2{font-size:clamp(22px,2.6vw,28px)}h3{font-size:18px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.brand{background:#fff;padding:10px max(5vw,16px);border-bottom:1px solid #eee}
+.brand .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px}
+.brand .me{display:flex;align-items:center;gap:12px;color:#2e1a6e;font:800 20px "Plus Jakarta Sans"}
+.brand .me img{height:58px;width:auto}.brand .me small{display:block;font:500 13px Inter;color:#6b6480}
+.partners{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.partners img{height:48px;width:auto}.partners img.nadi{height:40px}
+.hero{background:var(--pink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero h1{color:var(--band)}.hero h1 em{display:block;font-style:normal;color:var(--red)}
+.hero p{max-width:58ch;font-size:17px;margin:0 0 16px}
+.pill{display:inline-block;background:var(--band);color:#fff;font:700 15px "Plus Jakarta Sans";padding:8px 16px;border-radius:10px}
+.pics{position:relative;min-height:300px}
+.pics .ph{width:100%;aspect-ratio:585/240;object-fit:cover;border-radius:18px;box-shadow:0 10px 30px rgba(46,26,110,.25);display:block}
+.pics .ph2{width:62%;margin:-18% 0 0 auto;border:5px solid var(--pink)}
+.pics .phone{position:absolute;left:-4%;bottom:-10px;width:clamp(96px,20%,150px);border-radius:18px;box-shadow:0 12px 26px rgba(0,0,0,.3)}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.pics .phone{left:2%}.partners img{height:38px}.partners img.nadi{height:32px}}
+header.band{background:var(--band);color:var(--bandink)}
+header p{max-width:62ch;margin:0 0 18px;opacity:.92}
+header h2{color:#fff}
+.route{display:grid;grid-template-columns:repeat(7,minmax(118px,1fr));gap:0;overflow-x:auto;padding:22px 0 6px;scroll-snap-type:x mandatory}
+.stop{position:relative;padding:0 10px 0 0;scroll-snap-align:start}
+.stop::before{content:"";position:absolute;top:21px;left:0;right:0;height:4px;background:rgba(255,255,255,.28)}
+.stop:first-child::before{left:22px}.stop:last-child::before{right:calc(100% - 22px)}
+.dot{position:relative;width:46px;height:46px;border-radius:50%;background:#fff3f5;color:var(--band);display:grid;place-items:center;font:800 13px "Plus Jakarta Sans";box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.dot.n{background:#ffd9df}.dot.a{background:#c9f3ec;color:#0b4f49}
+.stop b{display:block;margin-top:10px;font:700 15px "Plus Jakarta Sans"}.stop span{display:block;font-size:13.5px;opacity:.88;padding-right:6px}
+.key{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13.5px;margin-top:10px;opacity:.92}
+.key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px)}
+nav.tabs a{flex:none;padding:14px 16px;min-height:48px;color:var(--mute);text-decoration:none;font-weight:600;border-bottom:3px solid transparent}
+nav.tabs a[aria-current=page]{color:var(--ink);border-color:var(--band)}
+section[hidden]{display:none}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.qa h3{margin-top:1.4em}.qa p,.qa li{max-width:68ch}.qa ul{padding-left:1.2em}
+.phone{background:var(--blush);border-radius:22px;padding:18px;max-width:380px}
+.bub{background:var(--wa);border-radius:4px 14px 14px 14px;padding:10px 12px;margin:0 0 10px;font-size:15px;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.bub.me{background:var(--card);margin-left:auto;width:max-content;border-radius:14px 4px 14px 14px}
+.bub small{display:block;color:var(--mute);font-size:12px;margin-top:4px}
+.alert{background:light-dark(#fff1e6,#3a2414);border-left:5px solid var(--warn);padding:12px 14px;border-radius:6px;margin:16px 0}
+.alert.red{background:light-dark(#fde8ea,#3d1a1f);border-color:#c8102e}
+table{border-collapse:collapse;width:100%;font-size:14.5px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:13px}td.n{text-align:right;white-space:nowrap}
+form{max-width:720px}
+fieldset{border:0;padding:0;margin:0 0 22px}legend,label.l{font-weight:600;display:block;margin-bottom:6px}
+.hint{color:var(--mute);font-size:13.5px;margin:2px 0 8px}
+input[type=text],input[type=date],select,textarea{width:100%;font:16px Inter,sans-serif;padding:11px 12px;min-height:46px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+textarea{min-height:84px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:flex;align-items:center;gap:8px;padding:10px 14px;min-height:46px;border:1px solid var(--line);border-radius:999px;cursor:pointer;background:var(--card)}
+.opts input{accent-color:var(--band);width:18px;height:18px}
+.opts label:has(input:checked){border-color:var(--band);background:var(--blush)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+button{font:600 15px Inter,sans-serif;min-height:46px;padding:10px 18px;border-radius:10px;border:1px solid var(--band);background:var(--band);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.status{font-size:14px;margin-top:10px;min-height:1.4em}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0;border-top:2px solid var(--ink);margin:10px 0 26px}
+.kpi{padding:14px 16px 14px 0}.kpi b{display:block;font:800 clamp(28px,3.4vw,40px) "Plus Jakarta Sans";line-height:1.05}.kpi span{color:var(--mute);font-size:13.5px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px 48px}
+.bar{display:grid;grid-template-columns:minmax(90px,38%) 1fr 48px;gap:10px;align-items:center;margin:7px 0;font-size:14px}
+.bar .t{height:14px;background:var(--blush);border-radius:7px;overflow:hidden}.bar .t i{display:block;height:100%;background:var(--band);border-radius:7px}
+.bar.ok .t i{background:var(--ok)}.bar .v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--blush);color:var(--mute)}
+.scroll{overflow-x:auto}
+.keybox{max-width:720px;margin:0 0 26px;padding:14px 16px;background:var(--blush);border-radius:12px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:6px 0 16px;font-size:14.5px}
+footer{color:var(--mute);font-size:13px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.bar .t i{transition:width .5s ease}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="brand"><div class="wrap">
+<div class="me"><img src="assets/mhr_heart.png" alt="Logo MyHeartRisk"><div>MyHeartRisk@NADI<small>Jantung Sihat · Program saringan risiko jantung</small></div></div>
+<div class="partners"><img src="assets/partners.png" alt="Universiti Teknologi MARA, CARE Institute dan MCMC"><img class="nadi" src="assets/nadi.png" alt="NADI Pusat Sebaran Maklumat Nasional"></div>
+</div></div>
+<section class="hero band" aria-label="Pengenalan"><div class="wrap">
+<div>
+<h1>Selepas saringan,<em>langkah seterusnya dalam 90 hari</em></h1>
+<p>Peserta berisiko sederhana atau tinggi di 1,099 pusat NADI diikuti melalui WhatsApp. Matlamatnya satu: membuat pemeriksaan kesihatan atau berjumpa petugas kesihatan.</p>
+<span class="pill">Saringan risiko jantung PERCUMA di pusat NADI</span>
+</div>
+<div class="pics"><img class="ph" src="assets/photo1.jpg" alt="Staf NADI menjalankan saringan MyHeartRisk"><img class="ph ph2" src="assets/photo2.jpg" alt="Program saringan di pusat NADI"><img class="phone" src="assets/phone.png" alt="Paparan keputusan risiko dalam aplikasi MyHeartRisk"></div>
+</div></section>
+<header class="band"><div class="wrap">
+<h2>Laluan 90 hari peserta</h2>
+<div class="route" aria-label="Laluan 90 hari">
+<div class="stop"><div class="dot">H0</div><b>Saringan</b><span>Keputusan risiko. Risiko tinggi dapat surat rujukan.</span></div>
+<div class="stop"><div class="dot n">H3</div><b>Mesej 1</b><span>Satu langkah: buat pemeriksaan / jumpa klinik.</span></div>
+<div class="stop"><div class="dot n">H14</div><b>Mesej 2</b><span>Rancang hari dan tempat.</span></div>
+<div class="stop"><div class="dot a">H30</div><b>Soalan susulan</b><span>Sudah buat? Semua peserta.</span></div>
+<div class="stop"><div class="dot n">H45</div><b>Mesej 3</b><span>Atasi halangan.</span></div>
+<div class="stop"><div class="dot n">H60</div><b>Mesej 4</b><span>Semak status.</span></div>
+<div class="stop"><div class="dot a">H90</div><b>Soalan akhir</b><span>Keputusan utama kajian.</span></div>
+</div>
+<div class="key"><span><i style="background:#ffd9df"></i>Hanya kumpulan nudge (dipilih secara rawak)</span><span><i style="background:#c9f3ec"></i>Semua peserta, soalan neutral</span></div>
+</div></header>
+
+<nav class="tabs" aria-label="Bahagian"><div class="wrap">
+<a href="#pesakit" data-v="pesakit">Untuk pesakit</a><a href="#klinisyen" data-v="klinisyen">For clinicians</a><a href="#borang" data-v="borang">Borang data</a><a href="#analisis" data-v="analisis">Analisis</a>
+</div></nav>
+
+<main>
+<section id="v-pesakit" class="band"><div class="wrap two">
+<div class="qa">
+<h2>Apa yang berlaku selepas saringan anda?</h2>
+<p>MyHeartRisk menganggar risiko jantung anda untuk 10 tahun akan datang. <strong>Ini bukan diagnosis.</strong> Ia membantu anda tahu langkah seterusnya.</p>
+<h3>Jika risiko anda sederhana</h3>
+<p>Langkah anda: periksa <strong>tekanan darah, gula atau kolesterol</strong> di Klinik Kesihatan, klinik atau farmasi dalam masa terdekat.</p>
+<h3>Jika risiko anda tinggi</h3>
+<p>Anda menerima <strong>surat rujukan</strong>. Langkah anda: bawa surat ini ke Klinik Kesihatan atau klinik untuk pemeriksaan oleh doktor.</p>
+<h3>Mesej WhatsApp</h3>
+<ul><li>Sebahagian peserta dipilih secara rawak (seperti lambungan duit syiling) untuk menerima mesej galakan pada Hari 3, 14, 45 dan 60. Sebahagian lagi tidak menerimanya.</li>
+<li>Semua peserta menerima dua soalan ringkas pada Hari 30 dan Hari 90.</li>
+<li>Sebahagian mesej ditulis dengan bantuan AI dan disemak mengikut peraturan pasukan klinikal. Mesej tidak mengandungi skor, bacaan atau nama ubat anda.</li>
+<li>Balas <strong>STOP</strong> untuk berhenti menerima mesej galakan.</li></ul>
+<div class="alert red"><strong>Kecemasan:</strong> sakit dada, sesak nafas teruk, pengsan, lemah sebelah badan atau cakap pelat — hubungi <strong>999</strong> atau pergi ke jabatan kecemasan terdekat. WhatsApp ini tidak dipantau untuk kecemasan.</div>
+<h3>Data anda</h3>
+<p>Data disimpan dengan ID kajian, bukan nama. Laporan hanya dalam bentuk keseluruhan. Penyertaan adalah sukarela.</p>
+</div>
+<div><div class="phone" aria-label="Contoh mesej WhatsApp">
+<div class="bub">Hai! NADI–MyHeartRisk ada mesej ringkas kesihatan jantung untuk anda. Balas YA untuk menerimanya.<small>Hari 3 · 11:00</small></div>
+<div class="bub me">YA</div>
+<div class="bub">Hai! Keputusan MyHeartRisk anda menunjukkan risiko jantung sederhana. Ini bukan diagnosis, tetapi masa yang sesuai untuk memeriksa tekanan darah, gula atau kolesterol anda. Minggu ini, pilih satu tempat untuk membuat pemeriksaan.<br><br>Balas: 1 = Sudah buat · 2 = Sudah rancang · 3 = Perlukan panduan<small>Hari 3</small></div>
+<div class="bub me">2</div>
+<div class="bub">Bagus — ada pelan menjadikan ia lebih mudah dilaksanakan. Jangan lupa bawa IC.</div>
+</div><p class="hint">Contoh sahaja; mesej sebenar mungkin berbeza.</p></div>
+</div></section>
+
+<section id="v-klinisyen" class="band" hidden><div class="wrap two">
+<div class="qa">
+<h2>A patient brings a MyHeartRisk letter. What does it mean?</h2>
+<p>The participant was screened at a NADI centre in the NADI–MyHeartRisk pragmatic randomised trial (CARE Institute, UiTM). Risk is the <strong>Framingham 10-year CVD risk</strong>: moderate 10–20%, high ≥20% or established ASCVD / diabetes with proteinuria or a major risk factor / CKD stage 4+.</p>
+<h3>What we ask of you</h3>
+<ul><li>Review the patient's cardiovascular risk as you normally would (BP, glucose / HbA1c, lipids, history).</li>
+<li>Manage according to Malaysian CPGs. MyHeartRisk does not diagnose or prescribe.</li>
+<li>If convenient, note the visit date on the letter or appointment card; the patient may upload it as evidence.</li></ul>
+<h3>What the WhatsApp nudges do — and do not do</h3>
+<ul><li>Half of moderate/high-risk participants receive nudges on Days 3, 14, 45 and 60 that point to one action: a health check (moderate) or a clinic review with the letter (high).</li>
+<li>Some message text is AI-assisted under strict rules, validated, and replaced by clinician-approved text if any check fails.</li>
+<li>Nudges never mention numbers, diagnoses or medicines, and never advise changing treatment.</li></ul>
+<h3>How the outcome is counted</h3>
+<p>Primary outcome: risk-appropriate preventive action within 90 days. Evidence levels: L1 document, L2 clinic confirmation, L3 self-report with date and place, L4 self-report only (sensitivity analysis).</p>
+<p class="hint">Programme contact: myheart.uitm@gmail.com · +6013-956 1968</p>
+</div>
+<div><table class="stack"><thead><tr><th>Risk</th><th>Target action</th><th>Counted if</th></tr></thead><tbody>
+<tr><td>Moderate</td><td>BP, glucose or lipid check, or provider review</td><td>Done ≤ Day 90, evidence L1–3</td></tr>
+<tr><td>High</td><td>Healthcare-provider review with referral letter</td><td>Attended ≤ Day 90, evidence L1–3</td></tr>
+<tr><td>Not counted</td><td>Booking only, reading a message, lifestyle intention only</td><td>—</td></tr></tbody></table></div>
+</div></section>
+
+<section id="v-borang" class="band" hidden><div class="wrap">
+<h2>Borang susulan (Hari 30 / Hari 90 / semakan klinik)</h2>
+<p class="hint">Jangan masukkan nama, No. IC atau nombor telefon. Gunakan ID kajian sahaja. Kumpulan rawak tidak ditanya di sini supaya staf kekal tidak tahu (blinded).</p>
+<div class="keybox"><label class="l" for="akey">Kod akses pasukan</label><p class="hint">Diberi oleh penyelidik utama. Disimpan dalam pelayar ini sahaja.</p><div class="btns" style="margin-top:0"><input type="password" id="akey" autocomplete="off" style="max-width:320px"><button type="button" class="ghost" id="keysave">Guna kod</button></div><div class="status" id="ks" role="status"></div></div>
+<form id="f" novalidate>
+<fieldset><legend>Diisi oleh</legend><div class="opts" data-name="role">
+<label><input type="radio" name="role" value="NADI staff" required>Staf NADI</label><label><input type="radio" name="role" value="Researcher">Penyelidik</label><label><input type="radio" name="role" value="Clinician">Klinisyen</label><label><input type="radio" name="role" value="Participant">Peserta sendiri</label></div></fieldset>
+<fieldset><label class="l" for="sid">ID kajian</label><p class="hint">Contoh: MHR-SWK-0142</p><input type="text" id="sid" name="sid" autocomplete="off" required></fieldset>
+<fieldset><legend>Kategori risiko (FRS)</legend><div class="opts"><label><input type="radio" name="risk" value="MODERATE" required>Sederhana</label><label><input type="radio" name="risk" value="HIGH">Tinggi</label></div></fieldset>
+<fieldset><legend>Titik masa</legend><div class="opts"><label><input type="radio" name="tp" value="D30" required>Hari 30</label><label><input type="radio" name="tp" value="D90">Hari 90</label><label><input type="radio" name="tp" value="CLINIC">Semakan klinik</label></div></fieldset>
+<fieldset><label class="l" for="sdate">Tarikh saringan</label><input type="date" id="sdate" name="sdate" required></fieldset>
+<fieldset><legend>Sejak saringan, adakah tindakan sudah dibuat?</legend><p class="hint" id="qhint">Sederhana: pemeriksaan BP/gula/kolesterol atau jumpa petugas kesihatan. Tinggi: hadir ke petugas kesihatan.</p>
+<div class="opts"><label><input type="radio" name="done" value="YES" required>Ya</label><label><input type="radio" name="done" value="NO">Tidak</label><label><input type="radio" name="done" value="BOOKED">Temujanji dibuat</label><label><input type="radio" name="done" value="PNA">Tidak mahu jawab</label></div></fieldset>
+<div id="ifyes" hidden>
+<fieldset><label class="l" for="adate">Tarikh tindakan</label><input type="date" id="adate" name="adate"></fieldset>
+<fieldset><legend>Jenis tindakan (boleh pilih lebih dari satu)</legend><div class="opts"><label><input type="checkbox" name="atype" value="BP">Tekanan darah</label><label><input type="checkbox" name="atype" value="GLUCOSE">Gula / HbA1c</label><label><input type="checkbox" name="atype" value="LIPID">Kolesterol</label><label><input type="checkbox" name="atype" value="REVIEW">Jumpa petugas kesihatan</label><label><input type="checkbox" name="atype" value="MEDREVIEW">Semakan ubat</label></div></fieldset>
+<fieldset><label class="l" for="loc">Lokasi</label><select id="loc" name="loc"><option value="">Pilih</option><option>Klinik Kesihatan</option><option>Klinik swasta</option><option>Farmasi</option><option>Hospital</option><option>Klinik pakar</option><option>Lain-lain</option></select></fieldset>
+<fieldset><legend>Tahap bukti</legend><div class="opts"><label><input type="radio" name="lvl" value="1">L1 Dokumen</label><label><input type="radio" name="lvl" value="2">L2 Pengesahan klinik</label><label><input type="radio" name="lvl" value="3">L3 Laporan + tarikh/tempat</label><label><input type="radio" name="lvl" value="4">L4 Laporan sahaja</label></div></fieldset>
+<fieldset><legend>Ubat jantung / BP / gula / kolesterol semasa lawatan</legend><div class="opts"><label><input type="radio" name="med" value="STARTED_CHANGED">Dimulakan / diubah</label><label><input type="radio" name="med" value="REVIEWED">Disemak, tiada perubahan</label><label><input type="radio" name="med" value="NOT_DISCUSSED">Tidak dibincang</label><label><input type="radio" name="med" value="UNSURE">Tidak pasti</label></div></fieldset>
+</div>
+<fieldset id="ifno" hidden><legend>Halangan utama</legend><div class="opts"><label><input type="radio" name="barrier" value="NOT_SURE_WHERE">Tidak pasti ke mana</label><label><input type="radio" name="barrier" value="NO_TIME">Tiada masa</label><label><input type="radio" name="barrier" value="TRANSPORT">Pengangkutan</label><label><input type="radio" name="barrier" value="COST">Kos</label><label><input type="radio" name="barrier" value="WORRIED">Risau</label><label><input type="radio" name="barrier" value="NOT_NEEDED">Rasa tidak perlu</label><label><input type="radio" name="barrier" value="OTHER">Lain-lain</label></div></fieldset>
+<div id="if90" hidden>
+<fieldset><legend>Perubahan gaya hidup paling banyak</legend><div class="opts"><label><input type="radio" name="life" value="DIET">Pemakanan</label><label><input type="radio" name="life" value="EXERCISE">Senaman</label><label><input type="radio" name="life" value="SMOKING">Kurang / berhenti merokok</label><label><input type="radio" name="life" value="NONE">Belum berubah</label></div></fieldset>
+<fieldset><legend>Secara keseluruhan, program membantu?</legend><div class="opts"><label><input type="radio" name="sat" value="HELPFUL">Membantu</label><label><input type="radio" name="sat" value="NEUTRAL">Neutral</label><label><input type="radio" name="sat" value="NOT_HELPFUL">Tidak membantu</label></div></fieldset>
+</div>
+<fieldset><div class="opts"><label><input type="checkbox" id="red" name="red">Peserta melaporkan simptom amaran (sakit dada, sesak nafas teruk, pengsan, lemah sebelah badan, pelat)</label></div>
+<div class="alert red" id="redbox" hidden>Nasihatkan peserta hubungi <strong>999</strong> atau ke jabatan kecemasan sekarang. Rekod ini akan ditanda sebagai eskalasi keselamatan.</div></fieldset>
+<fieldset><label class="l" for="note">Catatan (tanpa maklumat pengenalan)</label><textarea id="note" name="note" maxlength="500"></textarea></fieldset>
+<div class="btns"><button type="submit" id="save">Simpan rekod</button><button type="button" class="ghost" id="ex">Isi contoh</button><button type="reset" class="ghost">Kosongkan</button></div>
+<div class="status" id="fs" role="status"></div>
+</form>
+</div></section>
+
+<section id="v-analisis" class="band" hidden><div class="wrap">
+<h2 id="atitle">Analisis langsung</h2>
+<div class="toolbar"><label><input type="checkbox" id="incS" checked> Sertakan data contoh</label><span class="tag" id="live">Memuatkan…</span><button type="button" class="ghost" id="reload">Muat semula</button></div>
+<div class="kpis" id="kpis"></div>
+<div class="grid2">
+<div><h3>Keputusan utama mengikut risiko (≤ Hari 90, bukti L1–3)</h3><div id="c-risk"></div></div>
+<div><h3>Status pada setiap titik masa</h3><div id="c-tp"></div></div>
+<div><h3>Halangan dilaporkan</h3><div id="c-bar"></div></div>
+<div><h3>Lokasi tindakan</h3><div id="c-loc"></div></div>
+<div><h3>Tahap bukti</h3><div id="c-lvl"></div></div>
+<div><h3>Ubat semasa lawatan</h3><div id="c-med"></div></div>
+</div>
+<p class="hint" style="margin-top:22px">Analisis ini gabungan kedua-dua kumpulan (staf kekal blinded). Perbandingan nudge vs kawalan dibuat oleh ahli statistik dengan memadankan ID kajian kepada fail rawak.</p>
+<h3 style="margin-top:28px">Rekod terkini</h3>
+<div class="btns" style="margin-bottom:12px"><button type="button" class="ghost" id="csv">Muat turun CSV</button><button type="button" class="ghost" id="copy">Salin CSV</button></div>
+<div class="scroll"><table class="stack" id="tbl"><thead><tr><th>Masa</th><th>ID kajian</th><th>Risiko</th><th>Titik</th><th>Tindakan</th><th>Hari ke tindakan</th><th>Bukti</th><th>Oleh</th><th></th></tr></thead><tbody></tbody></table></div>
+<div class="status" id="ts" role="status"></div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap"><div class="partners" style="margin-bottom:12px"><img src="assets/mhr_heart.png" alt="MyHeartRisk" style="height:44px"><img src="assets/partners.png" alt="UiTM, CARE Institute, MCMC" style="height:36px;background:#fff;border-radius:6px;padding:2px"><img class="nadi" src="assets/nadi.png" alt="NADI" style="height:30px;background:#fff;border-radius:6px;padding:2px"></div>NADI–MyHeartRisk · CARE Institute, Universiti Teknologi MARA · Untuk kegunaan kajian. Bukan alat diagnosis.</div></footer>
+
+<script src="config.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const views=['pesakit','klinisyen','borang','analisis'];
+function route(){const h=location.hash.slice(1);const v=views.includes(h)?h:'pesakit';
+ views.forEach(x=>$('#v-'+x).hidden=x!==v);
+ $$('nav.tabs a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});}
+addEventListener('hashchange',route);route();
+
+const L={YES:'Ya',NO:'Tidak',BOOKED:'Temujanji',PNA:'Tidak jawab',MODERATE:'Sederhana',HIGH:'Tinggi',D30:'Hari 30',D90:'Hari 90',CLINIC:'Klinik',
+NOT_SURE_WHERE:'Tidak pasti ke mana',NO_TIME:'Tiada masa',TRANSPORT:'Pengangkutan',COST:'Kos',WORRIED:'Risau',NOT_NEEDED:'Rasa tidak perlu',OTHER:'Lain-lain',
+STARTED_CHANGED:'Dimulakan / diubah',REVIEWED:'Disemak, tiada ubah',NOT_DISCUSSED:'Tidak dibincang',UNSURE:'Tidak pasti'};
+const f=$('#f');
+function val(n){const e=f.querySelector(`[name="${n}"]:checked`);return e?e.value:''}
+function sync(){const d=val('done');$('#ifyes').hidden=d!=='YES';$('#ifno').hidden=!(d==='NO'||d==='BOOKED');$('#if90').hidden=val('tp')!=='D90';$('#redbox').hidden=!$('#red').checked}
+f.addEventListener('change',sync);f.addEventListener('reset',()=>setTimeout(()=>{sync();$('#fs').textContent=''},0));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const dayDiff=(a,b)=>{if(!a||!b)return null;const p=s=>{const [y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)};return Math.round((p(b)-p(a))/864e5)};
+$('#ex').addEventListener('click',()=>{f.reset();setTimeout(()=>{const set=(n,v)=>{const e=f.querySelector(`[name="${n}"][value="${v}"]`);if(e)e.checked=true};
+ set('role','Researcher');$('#sid').value='MHR-DEMO-0001';set('risk','HIGH');set('tp','D90');$('#sdate').value='2026-10-20';set('done','YES');sync();
+ $('#adate').value='2026-11-12';f.querySelector('[name=atype][value=REVIEW]').checked=true;f.querySelector('[name=atype][value=BP]').checked=true;$('#loc').value='Klinik Kesihatan';set('lvl','1');set('med','STARTED_CHANGED');set('life','DIET');set('sat','HELPFUL');
+ $('#note').value='Contoh: hadir KK dengan surat rujukan.';sync();$('#fs').textContent='Contoh diisi. Tekan "Simpan rekod" untuk cuba (rekod ditanda contoh).';f.dataset.sample='1'},0)});
+
+const CFG=window.MHR_CONFIG||{};let rows=[],canWrite=true,KEY='';
+try{KEY=localStorage.getItem('mhr_key')||''}catch{}
+const st=(id,t)=>$(id).textContent=t;
+async function api(action,payload){if(!CFG.API_URL)throw new Error('noapi');
+ if(action==='list'){const r=await fetch(CFG.API_URL+'?action=list&key='+encodeURIComponent(KEY));return r.json()}
+ const r=await fetch(CFG.API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({action,key:KEY},payload))});return r.json()}
+$('#akey').value=KEY;
+$('#keysave').addEventListener('click',()=>{KEY=$('#akey').value.trim();try{localStorage.setItem('mhr_key',KEY)}catch{};st('#ks',KEY?'Kod disimpan.':'Kod dikosongkan.');load()});
+f.addEventListener('submit',async e=>{e.preventDefault();
+ const req=[['role','Diisi oleh'],['risk','Kategori risiko'],['tp','Titik masa'],['done','Status tindakan']];
+ const miss=req.filter(([n])=>!val(n)).map(x=>x[1]);if(!$('#sid').value.trim())miss.unshift('ID kajian');if(!$('#sdate').value)miss.push('Tarikh saringan');
+ if(miss.length){st('#fs','Sila lengkapkan: '+miss.join(', '));return}
+ const sid=$('#sid').value.trim().toUpperCase();
+ if(/\d{6}-?\d{2}-?\d{4}/.test(sid+' '+$('#note').value)){st('#fs','Nampak seperti No. IC. Sila buang — guna ID kajian sahaja.');return}
+ if(val('done')==='YES'&&!$('#adate').value){st('#fs','Sila isi tarikh tindakan.');return}
+ if(!KEY){st('#fs','Masukkan kod akses pasukan dahulu.');return}
+ const rec={sid,role:val('role'),risk:val('risk'),tp:val('tp'),sdate:$('#sdate').value,done:val('done'),adate:val('done')==='YES'?$('#adate').value:'',
+  atype:$$('[name=atype]:checked').map(x=>x.value),loc:val('done')==='YES'?$('#loc').value:'',lvl:val('done')==='YES'?val('lvl'):'',med:val('done')==='YES'?val('med'):'',
+  barrier:(val('done')==='NO'||val('done')==='BOOKED')?val('barrier'):'',life:val('tp')==='D90'?val('life'):'',sat:val('tp')==='D90'?val('sat'):'',
+  red:$('#red').checked,note:$('#note').value.trim().slice(0,500),sample:f.dataset.sample==='1',entry_date:today()};
+ $('#save').disabled=true;st('#fs','Menyimpan…');
+ try{const r=await api('add',{record:rec});if(!r.ok)throw new Error(r.error||'fail');st('#fs','Rekod disimpan. Lihat tab Analisis.');f.reset();delete f.dataset.sample;load()}
+ catch(err){st('#fs',String(err.message)==='unauthorized'?'Kod akses tidak sah.':String(err.message)==='noapi'?'Backend belum disambung (lihat config.js).':'Gagal menyimpan. Cuba lagi.')}
+ finally{$('#save').disabled=false}});
+
+function bars(el,items,total,cls=''){const t=total||Math.max(1,...items.map(i=>i[1]));
+ $(el).innerHTML=items.length?items.map(([k,n,lab])=>`<div class="bar ${cls}"><span>${esc(k)}</span><div class="t"><i style="width:${(100*n/Math.max(t,1)).toFixed(1)}%"></i></div><span class="v">${esc(lab??n)}</span></div>`).join(''):'<p class="hint">Belum ada data.</p>'}
+const count=(arr,key)=>{const m={};arr.forEach(r=>{const v=r[key];if(v)m[v]=(m[v]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1])};
+const pct=(a,b)=>b?Math.round(100*a/b)+'%':'—';
+function render(){
+ const R=rows.filter(r=>$('#incS').checked||!r.sample);
+ const ids=[...new Set(R.map(r=>r.sid))];
+ const per=ids.map(id=>{const rs=R.filter(r=>r.sid===id);const risk=(rs.find(r=>r.risk)||{}).risk;
+  const ok=rs.some(r=>r.done==='YES'&&['1','2','3'].includes(r.lvl)&&(()=>{const d=dayDiff(r.sdate,r.adate);return d!==null&&d>=0&&d<=90})());
+  const days=rs.filter(r=>r.done==='YES').map(r=>dayDiff(r.sdate,r.adate)).filter(d=>d!==null&&d>=0);return{id,risk,ok,days:days.length?Math.min(...days):null,red:rs.some(r=>r.red)}});
+ const comp=per.filter(p=>p.ok).length;const ds=per.map(p=>p.days).filter(d=>d!==null).sort((a,b)=>a-b);
+ const med=ds.length?(ds.length%2?ds[(ds.length-1)/2]:Math.round((ds[ds.length/2-1]+ds[ds.length/2])/2)):null;
+ const yes=R.filter(r=>r.done==='YES');const v13=yes.filter(r=>['1','2','3'].includes(r.lvl)).length;
+ $('#atitle').textContent=per.length?`${pct(comp,per.length)} peserta telah melengkapkan tindakan dalam 90 hari`:'Analisis langsung';
+ $('#kpis').innerHTML=[[R.length,'rekod'],[per.length,'peserta unik'],[pct(comp,per.length),'keputusan utama selesai'],[med===null?'—':med+' hari','median ke tindakan'],[pct(v13,yes.length),'tindakan dengan bukti L1–3'],[per.filter(p=>p.red).length,'eskalasi keselamatan']]
+  .map(([b,s])=>`<div class="kpi"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+ bars('#c-risk',['MODERATE','HIGH'].map(k=>{const g=per.filter(p=>p.risk===k);const c=g.filter(p=>p.ok).length;return[L[k],g.length?c/g.length*100:0,`${c}/${g.length}`]}),100,'ok');
+ bars('#c-tp',['D30','D90','CLINIC'].map(k=>{const g=R.filter(r=>r.tp===k);const c=g.filter(r=>r.done==='YES').length;return[L[k]+' — Ya',g.length?c/g.length*100:0,`${c}/${g.length}`]}),100,'ok');
+ bars('#c-bar',count(R,'barrier').map(([k,n])=>[L[k]||k,n]));
+ bars('#c-loc',count(yes,'loc'));
+ bars('#c-lvl',['1','2','3','4'].map(k=>['L'+k,yes.filter(r=>r.lvl===k).length]));
+ bars('#c-med',count(yes,'med').map(([k,n])=>[L[k]||k,n]));
+ const list=[...R].sort((a,b)=>String(b.created).localeCompare(String(a.created))).slice(0,60);
+ $('#tbl tbody').innerHTML=list.length?list.map(r=>`<tr><td>${esc(String(r.created||'').slice(0,10))}</td><td>${esc(r.sid)}${r.sample?' <span class="tag">contoh</span>':''}</td><td>${esc(L[r.risk]||r.risk)}</td><td>${esc(L[r.tp]||r.tp)}</td><td>${esc(L[r.done]||r.done)}</td><td class="n">${esc(dayDiff(r.sdate,r.adate)??'')}</td><td>${r.lvl?'L'+esc(r.lvl):''}</td><td>${esc(r.role)}</td><td>${canWrite?`<button class="ghost" data-del="${esc(r._id)}" aria-label="Padam rekod">Padam</button>`:''}</td></tr>`).join(''):'<tr><td colspan="9">Belum ada rekod.</td></tr>';
+}
+$('#incS').addEventListener('change',render);
+$('#tbl').addEventListener('click',async e=>{const id=e.target.closest('[data-del]')?.dataset.del;if(!id)return;
+ const b=e.target;if(b.dataset.confirm!=='1'){b.dataset.confirm='1';b.textContent='Pasti?';setTimeout(()=>{b.dataset.confirm='';b.textContent='Padam'},4000);return}
+ try{const r=await api('delete',{id});if(!r.ok)throw 0;st('#ts','Rekod dipadam.');load()}catch{st('#ts','Tidak dapat memadam (perlu kod akses).')}});
+const cols=['sid','role','risk','tp','sdate','done','adate','days_to_action','atype','loc','lvl','med','barrier','life','sat','red','sample','entry_date','created'];
+function csv(){const q=v=>{const s=Array.isArray(v)?v.join('|'):String(v??'');return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+ const R=rows.filter(r=>$('#incS').checked||!r.sample);return [cols.join(',')].concat(R.map(r=>cols.map(c=>q(c==='days_to_action'?dayDiff(r.sdate,r.adate):r[c])).join(','))).join('\n')}
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(csv());st('#ts','CSV disalin.')}catch{st('#ts','Tidak dapat menyalin.')}});
+$('#csv').addEventListener('click',()=>{const b=new Blob(['﻿'+csv()],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='myheartrisk_followups_'+today()+'.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)});
+async function load(){if(!CFG.API_URL){st('#live','Backend belum disambung');render();return}
+ if(!KEY){st('#live','Masukkan kod akses (tab Borang)');rows=[];render();return}
+ st('#live','Memuatkan…');
+ try{const r=await api('list');if(!r.ok)throw new Error(r.error);rows=r.rows||[];st('#live','Dikemas kini '+new Date().toLocaleTimeString('ms-MY')+' · '+rows.length+' rekod')}
+ catch(err){st('#live',String(err.message)==='unauthorized'?'Kod akses tidak sah':'Ralat memuatkan data')}
+ render()}
+$('#reload').addEventListener('click',load);
+setInterval(()=>{if(!document.hidden&&location.hash==='#analisis')load()},60000);
+load();
+render();
+}
+</script>
+</body>
+</html>
