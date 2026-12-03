@@ -58,6 +58,15 @@ th{color:var(--mute);font-weight:600;font-size:12.5px;white-space:nowrap}td.n,th
 .pager{display:flex;gap:8px;align-items:center;margin-top:10px}
 .empty{padding:40px 10px;text-align:center;color:var(--mute)}
 .status{min-height:1.4em;font-size:13.5px}
+.pilot{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--ok);border-radius:16px;padding:18px 20px;margin-bottom:24px}
+.pilot .badge{display:inline-flex;gap:8px;align-items:center;font:700 13px Inter;color:var(--ok);background:light-dark(#e3f5f2,#123a35);padding:4px 12px;border-radius:999px;margin-bottom:8px}
+.pilot .badge i{width:9px;height:9px;border-radius:50%;background:var(--ok)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin-top:12px}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;margin:8px 0;font-size:14px}
+.prow .t{grid-column:1/-1;height:10px;border-radius:6px;background:var(--line);overflow:hidden}.prow .t i{display:block;height:100%;background:var(--ok);border-radius:6px}
+.prow .t.todo i{background:var(--gry,#9b94ad)}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px;padding:0;list-style:none}.steps li{font-size:13px;padding:6px 10px;border-radius:8px;border:1px solid var(--line)}
+.steps li.done{background:light-dark(#e3f5f2,#123a35);border-color:transparent;font-weight:600}.steps li.now{border:2px solid var(--ok);font-weight:600}
 @media(max-width:600px){.partners img{height:32px}.partners img.nadi{height:26px}.fig{height:240px}}
 </style>
 </head>
@@ -89,6 +98,7 @@ th{color:var(--mute);font-weight:600;font-size:12.5px;white-space:nowrap}td.n,th
 </div></header>
 
 <main><div class="wrap">
+<section class="pilot" id="pilot" aria-labelledby="ptitle"></section>
 <p class="finding" id="finding">Masukkan kod akses untuk memuatkan data.</p>
 <div class="kpis" id="kpis"></div>
 
@@ -234,6 +244,22 @@ $('#csv').addEventListener('click',()=>{const q=v=>{const s=Array.isArray(v)?v.j
  const T=tableRows(filtered());const out=[cols.join(',')].concat(T.map(r=>cols.map(c=>q(c==='days_to_action'?dd(r.sdate,r.adate):r[c])).join(','))).join('\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+out],{type:'text/csv'}));const d=new Date();a.download=`myheartrisk_dashboard_${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.csv`;
  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);st('#ts',T.length+' rekod dieksport')});
+
+/* Pilot Sarawak (Digital Nudge SRWK): de-identified aggregate counts only, copied from the "Rumusan" and "Pantau" tabs of
+   MyHeartRisk_MessageTemplate-Schedule. No names, phone numbers or IDs. Update the numbers and asOf when the pilot moves on. */
+const PILOT={asOf:'2026-12-03',site:'Saringan Sarawak (pilot draf)',
+ cohorts:[{k:'Risiko rendah (LOW)',n:40,steps:[['D0 pautan keputusan',38],['D0 mesej risiko rendah',38],['D7 tip berjalan',0],['D28 semakan',0],['D90 maklum balas + SUS',0]]},
+          {k:'Sederhana + Tinggi',n:45,sub:'24 sederhana · 21 tinggi (3 pernah MI)',steps:[['D0 pautan keputusan',37],['D0 surat rujukan',37],['D30 soalan susulan',0],['D90 soalan akhir + SUS',0]]}],
+ urgent:2,urgentDone:'ditanda untuk panggilan telefon dahulu'};
+function renderPilot(){const P=PILOT;const n=P.cohorts.reduce((a,c)=>a+c.n,0),d0=P.cohorts.reduce((a,c)=>a+c.steps[0][1],0);
+ $('#pilot').innerHTML=`<span class="badge"><i></i>Pilot draf sedang berjalan dengan baik</span>
+ <h2 id="ptitle">Pilot Digital Nudge · ${esc(P.site)}</h2>
+ <p class="hint">Status pada ${esc(P.asOf)}. Fasa D0 (hantar keputusan dan surat rujukan melalui WhatsApp) hampir selesai; mesej susulan bermula selepas tarikh D0 diisi. Data pilot berasingan daripada analisis RCT.</p>
+ <ol class="steps"><li class="done">Templat & jadual siap</li><li class="done">Senarai peserta & amaran klinikal</li><li class="now">D0 keputusan dihantar (${pct(d0,n)})</li><li>Susulan D7–D30</li><li>D90 + SUS</li><li>Laporan pilot</li></ol>
+ <div class="kpis" style="margin:14px 0 4px"><div class="kpi"><b>${n}</b><span>peserta pilot</span></div><div class="kpi hi"><b>${pct(d0,n)}</b><span>terima keputusan D0 (${d0}/${n})</span></div>
+ <div class="kpi"><b>${P.cohorts[1].steps[1][1]}</b><span>surat rujukan dihantar</span></div><div class="kpi ${P.urgent?'warn':''}"><b>${P.urgent}</b><span>amaran segera, ${esc(P.urgentDone)}</span></div></div>
+ <div class="pgrid">${P.cohorts.map(c=>`<div><h3>${esc(c.k)} · ${c.n} peserta</h3>${c.sub?`<p class="hint">${esc(c.sub)}</p>`:''}${c.steps.map(([l,v])=>`<div class="prow"><span>${esc(l)}</span><b>${v}/${c.n}</b><div class="t ${v?'':'todo'}"><i style="width:${(100*v/c.n).toFixed(1)}%"></i></div></div>`).join('')}</div>`).join('')}</div>`}
+renderPilot();
 setInterval(()=>{if(!document.hidden&&KEY)load()},120000);
 load();
 }
