@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slaid status pilot · MyHeartRisk Digital Nudge Sarawak</title>
+<link rel="icon" href="assets/mhr_heart.png">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* One 16:9 progress slide for PhD monitoring: pilot status, D0 delivery, next steps. Prints as a single landscape page. */
+@page{size:1280px 720px;margin:0}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:#e9e6f2;font:16px/1.45 Inter,system-ui,sans-serif;color:#1c1633}
+.bar{display:flex;gap:10px;justify-content:center;padding:14px;flex-wrap:wrap}
+.bar a,.bar button{font:600 14px Inter;min-height:42px;padding:9px 16px;border-radius:9px;border:1px solid #2e1a6e;background:#fff;color:#2e1a6e;text-decoration:none;cursor:pointer}
+.bar button{background:#2e1a6e;color:#fff}
+.stage{display:flex;justify-content:center;padding:0 12px 24px}
+.slide{width:1280px;height:720px;flex:none;background:#fff;position:relative;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;transform-origin:top center}
+header{background:#2e1a6e;color:#fff;padding:22px 44px 20px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+header h1{font:800 34px/1.1 "Plus Jakarta Sans";margin:6px 0 0}
+.badge{display:inline-flex;align-items:center;gap:8px;font:700 14px Inter;background:#5fd4c4;color:#0b3b36;padding:5px 14px;border-radius:999px}
+.badge i{width:9px;height:9px;border-radius:50%;background:#0b3b36}
+.logos{display:flex;gap:12px;align-items:center;background:#fff;border-radius:12px;padding:8px 12px}.logos img{height:44px}.logos img.n{height:34px}
+main{padding:22px 44px 10px;display:grid;grid-template-columns:1.05fr 1fr;gap:28px}
+.big{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.k{border:1px solid #e6e2f0;border-radius:14px;padding:14px 18px}
+.k b{display:block;font:800 46px/1 "Plus Jakarta Sans";color:#2e1a6e}.k.ok b{color:#0f766e}.k.red b{color:#c8102e}
+.k span{color:#5f5874;font-size:15px}
+h2{font:700 19px "Plus Jakarta Sans";margin:0 0 10px}
+.row{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin:9px 0;font-size:15px}
+.row b{font-variant-numeric:tabular-nums}
+.t{grid-column:1/-1;height:12px;border-radius:6px;background:#ece8f4;overflow:hidden}.t i{display:block;height:100%;background:#0f766e}
+.steps{display:flex;gap:6px;margin:16px 0 0;padding:0;list-style:none}
+.steps li{flex:1;font-size:13px;line-height:1.25;text-align:center;padding:8px 6px;border-radius:9px;border:1px solid #e6e2f0;color:#5f5874}
+.steps li.d{background:#e3f5f2;border-color:transparent;color:#0b3b36;font-weight:600}.steps li.n{border:2px solid #0f766e;color:#0b3b36;font-weight:700}
+.next{margin:0;padding-left:20px;font-size:15px}.next li{margin:4px 0}
+footer{padding:10px 44px 16px;color:#5f5874;font-size:13px;display:flex;justify-content:space-between;border-top:1px solid #eee}
+@media print{.bar{display:none}html,body{background:#fff}.stage{padding:0}.slide{transform:none!important}}
+</style>
+</head>
+<body>
+<div class="bar"><a href="dashboard.html">‹ Kembali ke dashboard</a><button type="button" onclick="window.print()">Cetak / simpan PDF</button></div>
+<div class="stage"><section class="slide" id="slide" aria-label="Slaid status pilot">
+<header>
+ <div><span class="badge"><i></i>Pilot draf berjalan dengan baik</span>
+ <h1>Pilot Digital Nudge: saringan Sarawak</h1>
+ <div style="opacity:.85;margin-top:4px">NADI–MyHeartRisk · status pada <span id="asof"></span></div></div>
+ <div class="logos"><img src="assets/mhr_heart.png" alt="MyHeartRisk"><img src="assets/partners.png" alt="UiTM, CARE Institute, MCMC"><img class="n" src="assets/nadi.png" alt="NADI"></div>
+</header>
+<main>
+ <div>
+  <div class="big" id="kpi"></div>
+  <ol class="steps" id="steps"></ol>
+  <h2 style="margin-top:18px">Langkah seterusnya</h2>
+  <ul class="next">
+   <li>Isi tarikh D0 untuk semua peserta supaya mesej susulan dijadualkan secara automatik.</li>
+   <li>Hantar susulan D7 (risiko rendah) dan D30 (sederhana + tinggi).</li>
+   <li>Uji jadual nudge (lengan intervensi) pada sebilangan kecil peserta.</li>
+   <li>Lengkapkan kelulusan templat Meta yang masih menunggu.</li>
+  </ul>
+ </div>
+ <div id="coh"></div>
+</main>
+<footer><span>Data pilot dilaporkan berasingan daripada analisis RCT. Jumlah sahaja; tiada data pengenalan.</span><span>CARE Institute, UiTM</span></footer>
+</section></div>
+<script src="config.js"></script>
+<script src="pilot.js"></script>
+<script>
+{
+const esc=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function draw(){const P=await MHR_PILOT.load();const S=MHR_PILOT.summary(P);
+document.getElementById('asof').textContent=P.asOf+(P.live?' (langsung)':' (snapshot)');
+document.getElementById('kpi').innerHTML=`<div class="k"><b>${S.n}</b><span>peserta pilot</span></div><div class="k ok"><b>${S.pct}%</b><span>terima keputusan D0 (${S.d0}/${S.n})</span></div><div class="k"><b>${S.ref}</b><span>surat rujukan dihantar</span></div><div class="k red"><b>${P.urgent}</b><span>amaran segera, telefon dahulu</span></div>`;
+document.getElementById('steps').innerHTML=['Templat & jadual','Senarai & amaran klinikal',`D0 dihantar (${S.pct}%)`,'Susulan D7–D30','D90 + SUS','Laporan pilot'].map((t,i)=>`<li class="${i<S.stage?'d':i===S.stage?'n':''}">${esc(t)}</li>`).join('');
+const short=c=>c.steps.filter(s=>!/SUS|Dokumen|D14|D35|D49|D56|D70/.test(s[0])||/^SUS/.test(s[0])).slice(0,6);
+document.getElementById('coh').innerHTML=P.cohorts.map(c=>`<div style="margin-bottom:14px"><h2>${esc(c.k)} · ${c.n} peserta</h2>${S.sub(c)?`<div style="color:#5f5874;font-size:14px;margin:-6px 0 4px">${esc(S.sub(c))}</div>`:''}${short(c).map(([l,v])=>`<div class="row"><span>${esc(l)}</span><b>${v}/${c.n}</b><div class="t"><i style="width:${(100*v/Math.max(c.n,1)).toFixed(1)}%"></i></div></div>`).join('')}</div>`).join('')}
+draw();
+const fit=()=>{const s=document.getElementById('slide');const k=Math.min(1,(innerWidth-24)/1280);s.style.transform=`scale(${k})`;s.parentElement.style.height=(720*k+24)+'px'};addEventListener('resize',fit);fit();
+}
+</script>
+</body>
+</html>

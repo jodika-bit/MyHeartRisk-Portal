@@ -132,6 +132,7 @@ th{color:var(--mute);font-weight:600;font-size:12.5px;white-space:nowrap}td.n,th
 </div></main>
 
 <script src="config.js"></script>
+<script src="pilot.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>
 {
@@ -158,8 +159,8 @@ async function load(){
   st('#live','Dikemas kini '+new Date().toLocaleTimeString('ms-MY')+' · '+ALL.length+' rekod')}
  catch(e){st('#live',String(e.message)==='unauthorized'?'Kod akses tidak sah':'Ralat memuatkan data');ALL=[]}
  render()}
-$('#keysave').addEventListener('click',()=>{KEY=$('#akey').value.trim();try{localStorage.setItem('mhr_key',KEY)}catch{};load()});
-$('#reload').addEventListener('click',load);
+$('#keysave').addEventListener('click',()=>{KEY=$('#akey').value.trim();try{localStorage.setItem('mhr_key',KEY)}catch{};load();loadPilot()});
+$('#reload').addEventListener('click',()=>{load();loadPilot()});
 ['#fFrom','#fTo','#fRisk','#fTp','#fRole','#fSample'].forEach(s=>$(s).addEventListener('change',()=>{page=0;render()}));
 $('#fReset').addEventListener('click',()=>{['#fFrom','#fTo','#fRisk','#fTp','#fRole'].forEach(s=>$(s).value='');$('#fSample').checked=false;page=0;render()});
 $('#q').addEventListener('input',()=>{page=0;renderTable(filtered())});
@@ -245,22 +246,19 @@ $('#csv').addEventListener('click',()=>{const q=v=>{const s=Array.isArray(v)?v.j
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+out],{type:'text/csv'}));const d=new Date();a.download=`myheartrisk_dashboard_${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.csv`;
  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);st('#ts',T.length+' rekod dieksport')});
 
-/* Pilot Sarawak (Digital Nudge SRWK): de-identified aggregate counts only, copied from the "Rumusan" and "Pantau" tabs of
-   MyHeartRisk_MessageTemplate-Schedule. No names, phone numbers or IDs. Update the numbers and asOf when the pilot moves on. */
-const PILOT={asOf:'2026-12-03',site:'Saringan Sarawak (pilot draf)',
- cohorts:[{k:'Risiko rendah (LOW)',n:40,steps:[['D0 pautan keputusan',38],['D0 mesej risiko rendah',38],['D7 tip berjalan',0],['D28 semakan',0],['D90 maklum balas + SUS',0]]},
-          {k:'Sederhana + Tinggi',n:45,sub:'24 sederhana · 21 tinggi (3 pernah MI)',steps:[['D0 pautan keputusan',37],['D0 surat rujukan',37],['D30 soalan susulan',0],['D90 soalan akhir + SUS',0]]}],
- urgent:2,urgentDone:'ditanda untuk panggilan telefon dahulu'};
-function renderPilot(){const P=PILOT;const n=P.cohorts.reduce((a,c)=>a+c.n,0),d0=P.cohorts.reduce((a,c)=>a+c.steps[0][1],0);
+function renderPilot(P){const S=MHR_PILOT.summary(P);const STEPS=['Templat & jadual siap','Senarai peserta & amaran klinikal',`D0 keputusan dihantar (${S.pct}%)`,'Susulan D7–D30','D90 + SUS','Laporan pilot'];
+ const src=P.live?`Data langsung dari Google Sheet jadual mesej · dikemas kini ${esc(P.asOf)}`:`Snapshot ${esc(P.asOf)}${P.error?' (backend belum boleh membaca Sheet pilot)':' (masukkan kod akses untuk data langsung)'}`;
  $('#pilot').innerHTML=`<span class="badge"><i></i>Pilot draf sedang berjalan dengan baik</span>
- <h2 id="ptitle">Pilot Digital Nudge · ${esc(P.site)}</h2>
- <p class="hint">Status pada ${esc(P.asOf)}. Fasa D0 (hantar keputusan dan surat rujukan melalui WhatsApp) hampir selesai; mesej susulan bermula selepas tarikh D0 diisi. Data pilot berasingan daripada analisis RCT.</p>
- <ol class="steps"><li class="done">Templat & jadual siap</li><li class="done">Senarai peserta & amaran klinikal</li><li class="now">D0 keputusan dihantar (${pct(d0,n)})</li><li>Susulan D7–D30</li><li>D90 + SUS</li><li>Laporan pilot</li></ol>
- <div class="kpis" style="margin:14px 0 4px"><div class="kpi"><b>${n}</b><span>peserta pilot</span></div><div class="kpi hi"><b>${pct(d0,n)}</b><span>terima keputusan D0 (${d0}/${n})</span></div>
- <div class="kpi"><b>${P.cohorts[1].steps[1][1]}</b><span>surat rujukan dihantar</span></div><div class="kpi ${P.urgent?'warn':''}"><b>${P.urgent}</b><span>amaran segera, ${esc(P.urgentDone)}</span></div></div>
- <div class="pgrid">${P.cohorts.map(c=>`<div><h3>${esc(c.k)} · ${c.n} peserta</h3>${c.sub?`<p class="hint">${esc(c.sub)}</p>`:''}${c.steps.map(([l,v])=>`<div class="prow"><span>${esc(l)}</span><b>${v}/${c.n}</b><div class="t ${v?'':'todo'}"><i style="width:${(100*v/c.n).toFixed(1)}%"></i></div></div>`).join('')}</div>`).join('')}</div>`}
-renderPilot();
-setInterval(()=>{if(!document.hidden&&KEY)load()},120000);
+ <h2 id="ptitle">Pilot Digital Nudge · Saringan Sarawak (pilot draf)</h2>
+ <p class="hint">${src}. Data pilot berasingan daripada analisis RCT. <a href="pilot-slide.html">Buka slaid status pilot ›</a></p>
+ <ol class="steps">${STEPS.map((t,i)=>`<li class="${i<S.stage?'done':i===S.stage?'now':''}">${esc(t)}</li>`).join('')}</ol>
+ <div class="kpis" style="margin:14px 0 4px"><div class="kpi"><b>${S.n}</b><span>peserta pilot</span></div><div class="kpi hi"><b>${S.pct}%</b><span>terima keputusan D0 (${S.d0}/${S.n})</span></div>
+ <div class="kpi"><b>${S.ref}</b><span>surat rujukan dihantar</span></div><div class="kpi ${P.urgent?'warn':''}"><b>${P.urgent}</b><span>amaran segera (telefon dahulu)</span></div>
+ <div class="kpi ${P.d0Dated<S.n?'warn':''}"><b>${P.d0Dated}/${S.n}</b><span>tarikh D0 diisi (perlu untuk jadual susulan)</span></div></div>
+ <div class="pgrid">${P.cohorts.map(c=>`<div><h3>${esc(c.k)} · ${c.n} peserta</h3>${S.sub(c)?`<p class="hint">${esc(S.sub(c))}</p>`:''}${c.steps.map(([l,v])=>`<div class="prow"><span>${esc(l)}</span><b>${v}/${c.n}</b><div class="t ${v?'':'todo'}"><i style="width:${(100*v/Math.max(c.n,1)).toFixed(1)}%"></i></div></div>`).join('')}</div>`).join('')}</div>`}
+async function loadPilot(){renderPilot(await MHR_PILOT.load())}
+renderPilot(MHR_PILOT.SNAPSHOT);loadPilot();
+setInterval(()=>{if(!document.hidden&&KEY){load();loadPilot()}},120000);
 load();
 }
 </script>
