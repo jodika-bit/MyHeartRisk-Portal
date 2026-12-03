@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard MyHeartRisk</title>
+<link rel="icon" href="assets/mhr_heart.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: research data desk for the NADI–MyHeartRisk trial — calm, precise, readable by supervisors.
+   IDEA: a trial monitoring board: finding first, then the pathway, then quality checks.
+   PICTURE: primary outcome by stratum with CIs and the cumulative time-to-action curve.
+   COLOUR/TYPE: NADI indigo band, heart red, teal for completed; Plus Jakarta Sans + Inter.
+   LAYOUT: brand bar, indigo header with access + filters, KPI row, chart grid, quality, table. */
+:root{color-scheme:light dark;--bg:light-dark(#f7f6fb,#13111a);--card:light-dark(#fff,#1c1826);--ink:light-dark(#1c1633,#f0edf7);--mute:light-dark(#5f5874,#b7b0c8);
+--band:#2e1a6e;--red:light-dark(#c8102e,#ff6b80);--ok:light-dark(#0f766e,#5fd4c4);--line:light-dark(#e6e2f0,#2f2a3d);--pink:light-dark(#fde6ea,#2b1622);--focus:#e0506a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;line-height:1.15;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(26px,3.6vw,40px);font-weight:800}h2{font-size:21px}h3{font-size:16px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(4vw,16px)}
+.brand{background:#fff;border-bottom:1px solid #eee;padding:10px 0}
+.brand .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+.me{display:flex;gap:12px;align-items:center;color:#2e1a6e;font:800 19px "Plus Jakarta Sans";text-decoration:none}.me img{height:50px}
+.me small{display:block;font:500 13px Inter;color:#6b6480}
+.partners{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.partners img{height:42px}.partners img.nadi{height:34px}
+nav.top{display:flex;gap:6px;flex-wrap:wrap}nav.top a{color:#2e1a6e;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:8px}nav.top a[aria-current]{background:#ece8fb}
+header{background:var(--band);color:#f5f2ff;padding:26px 0 20px}
+header p{margin:0 0 14px;opacity:.9;max-width:70ch}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end}
+.ctl label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600}
+input,select{font:15px Inter,sans-serif;min-height:42px;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+header input,header select{border-color:rgba(255,255,255,.25)}
+button{font:600 14px Inter,sans-serif;min-height:42px;padding:8px 14px;border-radius:9px;border:1px solid #fff;background:#fff;color:#2e1a6e;cursor:pointer}
+button.ghost{background:transparent;color:inherit;border-color:var(--line)}header button.ghost{border-color:rgba(255,255,255,.4);color:#fff}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.chk{flex-direction:row!important;align-items:center;gap:8px!important;min-height:42px}
+.tag{display:inline-block;font-size:12.5px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.14)}
+main{padding:22px 0 40px}
+.finding{font:700 clamp(19px,2.2vw,24px) "Plus Jakarta Sans";margin:4px 0 14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:22px}
+.kpi{background:var(--card);border-radius:14px;padding:14px 16px;border:1px solid var(--line)}
+.kpi b{display:block;font:800 clamp(24px,2.8vw,32px) "Plus Jakarta Sans";line-height:1.1}.kpi span{color:var(--mute);font-size:13px}
+.kpi.hi b{color:var(--ok)}.kpi.warn b{color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px}
+.card{background:var(--card);border-radius:16px;padding:16px 18px;border:1px solid var(--line)}
+.card.wide{grid-column:1/-1}
+.card p.hint,.hint{color:var(--mute);font-size:13px;margin:2px 0 8px}
+.fig{position:relative;height:270px}.fig.tall{height:320px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600;font-size:12.5px;white-space:nowrap}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.qc li{margin:4px 0}.qc b{font-variant-numeric:tabular-nums}
+.pill{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--pink);color:var(--mute)}
+.tbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
+.pager{display:flex;gap:8px;align-items:center;margin-top:10px}
+.empty{padding:40px 10px;text-align:center;color:var(--mute)}
+.status{min-height:1.4em;font-size:13.5px}
+@media(max-width:600px){.partners img{height:32px}.partners img.nadi{height:26px}.fig{height:240px}}
+</style>
+</head>
+<body>
+<div class="brand"><div class="wrap">
+<a class="me" href="index.html"><img src="assets/mhr_heart.png" alt="Logo MyHeartRisk"><div>MyHeartRisk@NADI<small>Dashboard kajian · data susulan 90 hari</small></div></a>
+<nav class="top" aria-label="Laman"><a href="index.html">Portal</a><a href="index.html#borang">Borang</a><a href="dashboard.html" aria-current="page">Dashboard</a></nav>
+<div class="partners"><img src="assets/partners.png" alt="UiTM, CARE Institute, MCMC"><img class="nadi" src="assets/nadi.png" alt="NADI"></div>
+</div></div>
+
+<header><div class="wrap">
+<h1>Dashboard keputusan dan data</h1>
+<p>Data dari borang susulan (Hari 30, Hari 90, semakan klinik). Gabungan kedua-dua kumpulan rawak supaya staf kekal blinded; perbandingan kumpulan hanya selepas fail allocation dimuatkan.</p>
+<div class="ctl">
+<label>Kod akses pasukan<input type="password" id="akey" autocomplete="off" style="width:220px"></label>
+<button type="button" id="keysave">Guna kod</button>
+<button type="button" class="ghost" id="reload">Muat semula</button>
+<span class="tag" id="live">Belum dimuatkan</span>
+</div>
+<div class="ctl" style="margin-top:14px">
+<label>Saringan dari<input type="date" id="fFrom"></label>
+<label>hingga<input type="date" id="fTo"></label>
+<label>Risiko<select id="fRisk"><option value="">Semua</option><option value="MODERATE">Sederhana</option><option value="HIGH">Tinggi</option></select></label>
+<label>Titik masa<select id="fTp"><option value="">Semua</option><option value="D30">Hari 30</option><option value="D90">Hari 90</option><option value="CLINIC">Semakan klinik</option></select></label>
+<label>Diisi oleh<select id="fRole"><option value="">Semua</option><option>NADI staff</option><option>Researcher</option><option>Clinician</option><option>Participant</option></select></label>
+<label class="chk"><input type="checkbox" id="fSample">Sertakan data contoh</label>
+<button type="button" class="ghost" id="fReset">Set semula</button>
+</div>
+</div></header>
+
+<main><div class="wrap">
+<p class="finding" id="finding">Masukkan kod akses untuk memuatkan data.</p>
+<div class="kpis" id="kpis"></div>
+
+<div class="grid">
+<section class="card"><h3>Keputusan utama mengikut risiko</h3><p class="hint">Tindakan selesai ≤ Hari 90 dengan bukti L1–3. Garis = 95% CI (Wilson).</p><div class="fig"><canvas id="cPrim"></canvas></div></section>
+<section class="card"><h3>Masa ke tindakan pertama</h3><p class="hint">% kumulatif peserta yang telah bertindak mengikut hari sejak saringan.</p><div class="fig"><canvas id="cTime"></canvas></div></section>
+<section class="card"><h3>Status jawapan pada Hari 30 dan Hari 90</h3><p class="hint">Peratus rekod mengikut jawapan.</p><div class="fig"><canvas id="cTp"></canvas></div></section>
+<section class="card"><h3>Rekod dimasukkan setiap minggu</h3><p class="hint">Pemantauan pengumpulan data.</p><div class="fig"><canvas id="cWeek"></canvas></div></section>
+<section class="card"><h3>Halangan utama</h3><p class="hint">Jawapan "Tidak" atau "Temujanji dibuat".</p><div class="fig"><canvas id="cBar"></canvas></div></section>
+<section class="card"><h3>Lokasi tindakan</h3><div class="fig"><canvas id="cLoc"></canvas></div></section>
+<section class="card"><h3>Tahap bukti</h3><p class="hint">L1 dokumen · L2 pengesahan klinik · L3 laporan + butiran · L4 laporan sahaja.</p><div class="fig"><canvas id="cLvl"></canvas></div></section>
+<section class="card"><h3>Ubat semasa lawatan</h3><div class="fig"><canvas id="cMed"></canvas></div></section>
+<section class="card"><h3>Perubahan gaya hidup (Hari 90)</h3><div class="fig"><canvas id="cLife"></canvas></div></section>
+<section class="card"><h3>Kepuasan program (Hari 90)</h3><div class="fig"><canvas id="cSat"></canvas></div></section>
+
+<section class="card wide"><h2>Perbandingan kumpulan rawak</h2>
+<p class="hint">Untuk ahli statistik selepas SAP ditandatangani. Fail <code>allocation.csv</code> (lajur <code>sid,arm</code>) dibaca dalam pelayar ini sahaja dan tidak dihantar ke mana-mana. Analisis terlaras (mixed-effects / GEE) gunakan <code>analysis/analysis.py</code>.</p>
+<div class="tbar"><input type="file" id="alloc" accept=".csv,text/csv"><span class="status" id="as"></span></div>
+<div class="scroll" id="armOut"><p class="hint">Belum ada fail allocation.</p></div>
+</section>
+
+<section class="card wide"><h2>Semakan kualiti data</h2><ul class="qc" id="qc"></ul></section>
+
+<section class="card wide"><h2>Rekod</h2>
+<div class="tbar"><input type="search" id="q" placeholder="Cari ID kajian, lokasi, catatan…" style="flex:1;min-width:200px"><button type="button" class="ghost" id="csv">Muat turun CSV (ditapis)</button><span class="status" id="ts"></span></div>
+<div class="scroll"><table><thead><tr><th>Tarikh masuk</th><th>ID kajian</th><th>Risiko</th><th>Titik</th><th>Saringan</th><th>Tindakan</th><th class="n">Hari</th><th>Bukti</th><th>Lokasi</th><th>Halangan</th><th>Oleh</th></tr></thead><tbody id="tb"></tbody></table></div>
+<div class="pager"><button type="button" class="ghost" id="prev">‹ Sebelum</button><span id="pg"></span><button type="button" class="ghost" id="next">Seterusnya ›</button></div>
+</section>
+</div>
+<p class="hint" style="margin-top:20px">NADI–MyHeartRisk · CARE Institute, Universiti Teknologi MARA · Untuk kegunaan kajian. Bukan alat diagnosis.</p>
+</div></main>
+
+<script src="config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CFG=window.MHR_CONFIG||{};let KEY='',ALL=[],ALLOC=null,page=0;const charts={};
+try{KEY=localStorage.getItem('mhr_key')||''}catch{}
+$('#akey').value=KEY;
+const L={YES:'Ya',NO:'Tidak',BOOKED:'Temujanji',PNA:'Tidak jawab',MODERATE:'Sederhana',HIGH:'Tinggi',D30:'Hari 30',D90:'Hari 90',CLINIC:'Klinik',
+NOT_SURE_WHERE:'Tidak pasti ke mana',NO_TIME:'Tiada masa',TRANSPORT:'Pengangkutan',COST:'Kos',WORRIED:'Risau',NOT_NEEDED:'Rasa tidak perlu',OTHER:'Lain-lain',
+STARTED_CHANGED:'Dimulakan / diubah',REVIEWED:'Disemak, tiada ubah',NOT_DISCUSSED:'Tidak dibincang',UNSURE:'Tidak pasti',
+DIET:'Pemakanan',EXERCISE:'Senaman',SMOKING:'Kurang / berhenti merokok',NONE:'Belum berubah',HELPFUL:'Membantu',NEUTRAL:'Neutral',NOT_HELPFUL:'Tidak membantu'};
+const C={ind:'#2e1a6e',red:'#c8102e',ok:'#0f766e',amb:'#d97706',gry:'#9b94ad',pink:'#f2a7b5',lav:'#8b7fd1'};
+const dd=(a,b)=>{if(!a||!b)return null;const p=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(s));return m?Date.UTC(+m[1],m[2]-1,+m[3]):NaN};const v=Math.round((p(b)-p(a))/864e5);return isNaN(v)?null:v};
+const pct=(a,b)=>b?Math.round(100*a/b)+'%':'—';
+function wilson(x,n){if(!n)return[0,0];const z=1.96,p=x/n,d=1+z*z/n,c=p+z*z/(2*n),m=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n));return[(c-m)/d*100,(c+m)/d*100]}
+const st=(id,t)=>{$(id).textContent=t};
+async function load(){
+ if(!CFG.API_URL){st('#live','Backend belum disambung');return}
+ if(!KEY){st('#live','Masukkan kod akses');render();return}
+ st('#live','Memuatkan…');
+ try{const r=await (await fetch(CFG.API_URL+'?action=list&key='+encodeURIComponent(KEY))).json();
+  if(!r.ok)throw new Error(r.error);ALL=(r.rows||[]).map(x=>Object.assign({},x,{sid:String(x.sid||'').toUpperCase(),lvl:x.lvl===''||x.lvl==null?'':String(x.lvl)}));
+  st('#live','Dikemas kini '+new Date().toLocaleTimeString('ms-MY')+' · '+ALL.length+' rekod')}
+ catch(e){st('#live',String(e.message)==='unauthorized'?'Kod akses tidak sah':'Ralat memuatkan data');ALL=[]}
+ render()}
+$('#keysave').addEventListener('click',()=>{KEY=$('#akey').value.trim();try{localStorage.setItem('mhr_key',KEY)}catch{};load()});
+$('#reload').addEventListener('click',load);
+['#fFrom','#fTo','#fRisk','#fTp','#fRole','#fSample'].forEach(s=>$(s).addEventListener('change',()=>{page=0;render()}));
+$('#fReset').addEventListener('click',()=>{['#fFrom','#fTo','#fRisk','#fTp','#fRole'].forEach(s=>$(s).value='');$('#fSample').checked=false;page=0;render()});
+$('#q').addEventListener('input',()=>{page=0;renderTable(filtered())});
+
+function filtered(){const f=$('#fFrom').value,t=$('#fTo').value,rk=$('#fRisk').value,tp=$('#fTp').value,ro=$('#fRole').value,smp=$('#fSample').checked;
+ return ALL.filter(r=>(smp||!r.sample)&&(!rk||r.risk===rk)&&(!tp||r.tp===tp)&&(!ro||r.role===ro)&&(!f||String(r.sdate)>=f)&&(!t||String(r.sdate)<=t))}
+function perParticipant(R){const by={};R.forEach(r=>{(by[r.sid]=by[r.sid]||[]).push(r)});
+ return Object.entries(by).map(([sid,rs])=>{const risk=(rs.find(r=>r.risk)||{}).risk||'';
+  const yes=rs.filter(r=>r.done==='YES').map(r=>({d:dd(r.sdate,r.adate),l:r.lvl})).filter(o=>o.d!==null&&o.d>=0);
+  const ok=yes.some(o=>o.d<=90&&['1','2','3'].includes(o.l));const ok30=yes.some(o=>o.d<=30&&['1','2','3'].includes(o.l));
+  const first=yes.length?Math.min(...yes.map(o=>o.d)):null;
+  return{sid,risk,ok,ok30,first,booked:rs.some(r=>r.done==='BOOKED'||r.done==='YES'),red:rs.some(r=>r.red===true||r.red==='TRUE')}})}
+function count(R,k,order){const m={};R.forEach(r=>{const v=r[k];if(v!==''&&v!=null)m[v]=(m[v]||0)+1});let e=Object.entries(m);
+ if(order)e=order.filter(o=>m[o]).map(o=>[o,m[o]]);else e.sort((a,b)=>b[1]-a[1]);return e}
+function chart(id,cfg){if(!window.Chart)return;if(charts[id])charts[id].destroy();charts[id]=new Chart($(id),cfg)}
+function hbar(id,entries,color){chart(id,{type:'bar',data:{labels:entries.map(e=>L[e[0]]||e[0]),datasets:[{data:entries.map(e=>e[1]),backgroundColor:color||C.ind,borderRadius:6}]},
+ options:{indexAxis:'y',maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{beginAtZero:true,ticks:{precision:0}},y:{grid:{display:false}}}}})}
+function render(){
+ if(window.Chart){Chart.defaults.font.family='Inter, system-ui, sans-serif';Chart.defaults.color=getComputedStyle(document.body).color}
+ const R=filtered(),P=perParticipant(R);const n=P.length,comp=P.filter(p=>p.ok).length;
+ const firsts=P.map(p=>p.first).filter(v=>v!==null).sort((a,b)=>a-b);const med=firsts.length?firsts[Math.floor((firsts.length-1)/2)]:null;
+ const yes=R.filter(r=>r.done==='YES');const l12=yes.filter(r=>['1','2'].includes(r.lvl)).length;const red=P.filter(p=>p.red).length;
+ $('#finding').textContent=n?`${pct(comp,n)} daripada ${n} peserta telah melengkapkan tindakan pencegahan dalam 90 hari (bukti L1–3).`:(KEY?'Tiada rekod untuk penapis ini.':'Masukkan kod akses untuk memuatkan data.');
+ $('#kpis').innerHTML=[[n,'peserta unik',''],[R.length,'rekod',''],[pct(comp,n),'keputusan utama ≤ H90','hi'],[pct(P.filter(p=>p.ok30).length,n),'selesai ≤ H30',''],
+  [med===null?'—':med+' hari','median ke tindakan',''],[pct(P.filter(p=>p.booked).length,n),'temujanji / selesai',''],[pct(l12,yes.length),'bukti L1–2 (tindakan Ya)',''],[red,'eskalasi keselamatan',red?'warn':'']]
+  .map(([b,s,c])=>`<div class="kpi ${c}"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+ const strata=['MODERATE','HIGH'];const sv=strata.map(k=>{const g=P.filter(p=>p.risk===k);const x=g.filter(p=>p.ok).length;return{k,n:g.length,x,p:g.length?100*x/g.length:0,ci:wilson(x,g.length)}});
+ chart('#cPrim',{type:'bar',data:{labels:sv.map(s=>`${L[s.k]} (n=${s.n})`),datasets:[{label:'% selesai',data:sv.map(s=>+s.p.toFixed(1)),backgroundColor:[C.lav,C.red],borderRadius:8,barPercentage:.55}]},
+  options:{maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>{const s=sv[c.dataIndex];return `${s.x}/${s.n} = ${s.p.toFixed(1)}% (95% CI ${s.ci[0].toFixed(1)}–${s.ci[1].toFixed(1)}%)`}}}},scales:{y:{min:0,max:100,ticks:{callback:v=>v+'%'}}}},
+  plugins:[{id:'ci',afterDatasetsDraw(ch){const {ctx,scales:{y}}=ch;const meta=ch.getDatasetMeta(0);ctx.save();ctx.strokeStyle=getComputedStyle(document.body).color;ctx.lineWidth=2;
+   meta.data.forEach((b,i)=>{const s=sv[i];if(!s.n)return;const y0=y.getPixelForValue(s.ci[0]),y1=y.getPixelForValue(s.ci[1]);ctx.beginPath();ctx.moveTo(b.x,y0);ctx.lineTo(b.x,y1);ctx.moveTo(b.x-8,y0);ctx.lineTo(b.x+8,y0);ctx.moveTo(b.x-8,y1);ctx.lineTo(b.x+8,y1);ctx.stroke();
+   ctx.fillStyle=ctx.strokeStyle;ctx.font='600 12px Inter';ctx.textAlign='center';ctx.fillText(s.p.toFixed(0)+'%',b.x,Math.min(y1,b.y)-8)});ctx.restore()}}]});
+ const days=Array.from({length:91},(_,i)=>i);
+ const curve=g=>days.map(d=>g.length?+(100*g.filter(p=>p.first!==null&&p.first<=d).length/g.length).toFixed(1):0);
+ chart('#cTime',{type:'line',data:{labels:days,datasets:[{label:'Sederhana',data:curve(P.filter(p=>p.risk==='MODERATE')),borderColor:C.lav,backgroundColor:C.lav,stepped:true,pointRadius:0,borderWidth:2.5},
+  {label:'Tinggi',data:curve(P.filter(p=>p.risk==='HIGH')),borderColor:C.red,backgroundColor:C.red,stepped:true,pointRadius:0,borderWidth:2.5}]},
+  options:{maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{position:'bottom'}},scales:{x:{title:{display:true,text:'Hari sejak saringan'},ticks:{maxTicksLimit:10}},y:{min:0,max:100,ticks:{callback:v=>v+'%'}}}}});
+ const ans=['YES','BOOKED','NO','PNA'],ansC=[C.ok,C.amb,C.red,C.gry];
+ chart('#cTp',{type:'bar',data:{labels:['Hari 30','Hari 90'],datasets:ans.map((a,i)=>({label:L[a],backgroundColor:ansC[i],data:['D30','D90'].map(tp=>{const g=R.filter(r=>r.tp===tp);return g.length?+(100*g.filter(r=>r.done===a).length/g.length).toFixed(1):0})}))},
+  options:{maintainAspectRatio:false,plugins:{legend:{position:'bottom'},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${c.raw}%`}}},scales:{x:{stacked:true},y:{stacked:true,max:100,ticks:{callback:v=>v+'%'}}}}});
+ const wk=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(s||''));if(!m)return null;const d=new Date(Date.UTC(+m[1],m[2]-1,+m[3]));const day=(d.getUTCDay()+6)%7;d.setUTCDate(d.getUTCDate()-day);return d.toISOString().slice(0,10)};
+ const weeks=[...new Set(R.map(r=>wk(r.entry_date||r.created)).filter(Boolean))].sort();
+ chart('#cWeek',{type:'bar',data:{labels:weeks.map(w=>w.slice(5)),datasets:['D30','D90','CLINIC'].map((tp,i)=>({label:L[tp],backgroundColor:[C.ind,C.red,C.ok][i],data:weeks.map(w=>R.filter(r=>r.tp===tp&&wk(r.entry_date||r.created)===w).length)}))},
+  options:{maintainAspectRatio:false,plugins:{legend:{position:'bottom'}},scales:{x:{stacked:true,title:{display:true,text:'Minggu bermula'}},y:{stacked:true,beginAtZero:true,ticks:{precision:0}}}}});
+ hbar('#cBar',count(R,'barrier'),C.red);hbar('#cLoc',count(yes,'loc'),C.ind);
+ chart('#cLvl',{type:'bar',data:{labels:['L1','L2','L3','L4'],datasets:[{data:['1','2','3','4'].map(k=>yes.filter(r=>r.lvl===k).length),backgroundColor:[C.ok,C.ok,C.lav,C.gry],borderRadius:6}]},options:{maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{precision:0}}}}});
+ hbar('#cMed',count(yes,'med',['STARTED_CHANGED','REVIEWED','NOT_DISCUSSED','UNSURE']),C.lav);
+ hbar('#cLife',count(R.filter(r=>r.tp==='D90'),'life',['DIET','EXERCISE','SMOKING','NONE']),C.ok);
+ hbar('#cSat',count(R.filter(r=>r.tp==='D90'),'sat',['HELPFUL','NEUTRAL','NOT_HELPFUL']),C.ind);
+ renderQC(R,P);renderArm(P);renderTable(R)}
+function renderQC(R,P){const yes=R.filter(r=>r.done==='YES');
+ const noLvl=yes.filter(r=>!r.lvl).length,neg=yes.filter(r=>{const d=dd(r.sdate,r.adate);return d!==null&&d<0}).length,late=yes.filter(r=>{const d=dd(r.sdate,r.adate);return d!==null&&d>90}).length;
+ const keys={};R.forEach(r=>{if(r.tp!=='CLINIC'){const k=r.sid+'|'+r.tp;keys[k]=(keys[k]||0)+1}});const dup=Object.values(keys).filter(v=>v>1).length;
+ const l4=yes.filter(r=>r.lvl==='4').length;const redIds=P.filter(p=>p.red).map(p=>p.sid);
+ const d90=new Set(R.filter(r=>r.tp==='D90').map(r=>r.sid));const noD90=P.filter(p=>!d90.has(p.sid)).length;
+ const items=[[noLvl,'rekod "Ya" tanpa tahap bukti'],[neg,'tarikh tindakan sebelum tarikh saringan'],[late,'tindakan selepas Hari 90 (tidak dikira dalam keputusan utama)'],[dup,'ID dengan lebih dari satu rekod untuk titik masa yang sama'],
+  [l4,`tindakan dengan bukti L4 sahaja (${pct(l4,yes.length)}) — hanya dalam analisis sensitiviti`],[noD90,'peserta belum ada rekod Hari 90']];
+ $('#qc').innerHTML=items.map(([v,t])=>`<li><b>${esc(v)}</b> ${esc(t)} ${v?'<span class="pill">semak</span>':''}</li>`).join('')+
+  (redIds.length?`<li><b>${redIds.length}</b> peserta dengan eskalasi keselamatan: ${esc(redIds.join(', '))}</li>`:'<li><b>0</b> eskalasi keselamatan</li>')}
+function parseCsv(t){const rows=[];let cur=[''],q=false;for(let i=0;i<t.length;i++){const c=t[i];
+ if(q){if(c==='"'&&t[i+1]==='"'){cur[cur.length-1]+='"';i++}else if(c==='"')q=false;else cur[cur.length-1]+=c}
+ else if(c==='"')q=true;else if(c===',')cur.push('');else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;rows.push(cur);cur=['']}else cur[cur.length-1]+=c}
+ if(cur.length>1||cur[0])rows.push(cur);return rows}
+$('#alloc').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const rows=parseCsv((await f.text()).replace(/^﻿/,''));const h=rows.shift().map(s=>s.trim().toLowerCase());
+ const si=h.indexOf('sid'),ai=h.indexOf('arm');if(si<0||ai<0)throw new Error('cols');ALLOC={};rows.forEach(r=>{if(r[si])ALLOC[r[si].trim().toUpperCase()]=String(r[ai]||'').trim()});
+ st('#as',Object.keys(ALLOC).length+' peserta dalam fail allocation (tidak dimuat naik)');render()}catch{ALLOC=null;st('#as','Fail perlu ada lajur sid dan arm.');render()}});
+function renderArm(P){if(!ALLOC){$('#armOut').innerHTML='<p class="hint">Belum ada fail allocation.</p>';return}
+ const byId=Object.fromEntries(P.map(p=>[p.sid,p]));const arms=[...new Set(Object.values(ALLOC))].filter(Boolean).sort();
+ const rows=[];[['','Semua'],['MODERATE','Sederhana'],['HIGH','Tinggi']].forEach(([rk,lab])=>{arms.forEach(a=>{const ids=Object.keys(ALLOC).filter(id=>ALLOC[id]===a);
+  const g=ids.map(id=>byId[id]).filter(p=>p&&(!rk||p.risk===rk));const denom=rk?g.length:ids.length;const x=g.filter(p=>p.ok).length;const ci=wilson(x,denom);rows.push({lab,a,denom,x,p:denom?100*x/denom:0,ci})})});
+ let diff='';if(arms.length===2){const r0=rows.filter(r=>r.lab==='Semua');const [A,B]=r0;if(A.denom&&B.denom){const pa=A.x/A.denom,pb=B.x/B.denom,se=Math.sqrt(pa*(1-pa)/A.denom+pb*(1-pb)/B.denom),d=(pb-pa)*100;
+  diff=`<p class="hint">Beza risiko kasar ${esc(B.a)} − ${esc(A.a)}: <b>${d.toFixed(1)} mata peratus</b> (95% CI ${(d-196*se).toFixed(1)} hingga ${(d+196*se).toFixed(1)}). ITT: peserta tanpa rekod dikira tidak selesai.</p>`}}
+ $('#armOut').innerHTML=`<table><thead><tr><th>Strata</th><th>Kumpulan</th><th class="n">n</th><th class="n">Selesai</th><th class="n">%</th><th class="n">95% CI</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.lab)}</td><td>${esc(r.a)}</td><td class="n">${r.denom}</td><td class="n">${r.x}</td><td class="n">${r.p.toFixed(1)}</td><td class="n">${r.ci[0].toFixed(1)}–${r.ci[1].toFixed(1)}</td></tr>`).join('')}</tbody></table>${diff}`}
+function tableRows(R){const q=$('#q').value.trim().toLowerCase();return [...R].filter(r=>!q||[r.sid,r.loc,r.note,r.role].join(' ').toLowerCase().includes(q)).sort((a,b)=>String(b.created).localeCompare(String(a.created)))}
+function renderTable(R){const T=tableRows(R),per=25,pages=Math.max(1,Math.ceil(T.length/per));page=Math.min(page,pages-1);const S=T.slice(page*per,page*per+per);
+ $('#tb').innerHTML=S.length?S.map(r=>`<tr><td>${esc(r.entry_date||String(r.created||'').slice(0,10))}</td><td>${esc(r.sid)}${r.sample?' <span class="pill">contoh</span>':''}</td><td>${esc(L[r.risk]||r.risk)}</td><td>${esc(L[r.tp]||r.tp)}</td><td>${esc(r.sdate)}</td><td>${esc(L[r.done]||r.done)}</td><td class="n">${esc(dd(r.sdate,r.adate)??'')}</td><td>${r.lvl?'L'+esc(r.lvl):''}</td><td>${esc(r.loc)}</td><td>${esc(L[r.barrier]||r.barrier)}</td><td>${esc(r.role)}</td></tr>`).join(''):'<tr><td colspan="11" class="empty">Tiada rekod.</td></tr>';
+ $('#pg').textContent=`Halaman ${page+1} / ${pages} · ${T.length} rekod`}
+$('#prev').addEventListener('click',()=>{if(page>0){page--;renderTable(filtered())}});
+$('#next').addEventListener('click',()=>{page++;renderTable(filtered())});
+const cols=['sid','role','risk','tp','sdate','done','adate','days_to_action','atype','loc','lvl','med','barrier','life','sat','red','sample','entry_date','created'];
+$('#csv').addEventListener('click',()=>{const q=v=>{const s=Array.isArray(v)?v.join('|'):String(v??'');return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+ const T=tableRows(filtered());const out=[cols.join(',')].concat(T.map(r=>cols.map(c=>q(c==='days_to_action'?dd(r.sdate,r.adate):r[c])).join(','))).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+out],{type:'text/csv'}));const d=new Date();a.download=`myheartrisk_dashboard_${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.csv`;
+ document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);st('#ts',T.length+' rekod dieksport')});
+setInterval(()=>{if(!document.hidden&&KEY)load()},120000);
+load();
+}
+</script>
+</body>
+</html>
