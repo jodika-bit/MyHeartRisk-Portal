@@ -184,6 +184,7 @@ footer{color:var(--mute);font-size:13px}
 <p class="hint">Jangan masukkan nama, No. IC atau nombor telefon. Gunakan ID kajian sahaja. Kumpulan rawak tidak ditanya di sini supaya staf kekal tidak tahu (blinded).</p>
 <div class="keybox"><label class="l" for="akey">Kod akses pasukan</label><p class="hint">Diberi oleh penyelidik utama. Disimpan dalam pelayar ini sahaja.</p><div class="btns" style="margin-top:0"><input type="password" id="akey" autocomplete="off" style="max-width:320px"><button type="button" class="ghost" id="keysave">Guna kod</button></div><div class="status" id="ks" role="status"></div></div>
 <form id="f" novalidate>
+<div class="alert" id="editbox" hidden style="scroll-margin-top:80px;background:#fff4d6;border:1px solid #f0c36d;padding:12px 14px;border-radius:10px;margin-bottom:14px">Anda sedang <strong>mengedit</strong> rekod <strong id="editsid"></strong>. Tekan "Kemaskini rekod" untuk simpan perubahan, atau "Batal edit".</div>
 <fieldset><legend>Diisi oleh</legend><div class="opts" data-name="role">
 <label><input type="radio" name="role" value="NADI staff" required>Staf NADI</label><label><input type="radio" name="role" value="Researcher">Penyelidik</label><label><input type="radio" name="role" value="Clinician">Klinisyen</label><label><input type="radio" name="role" value="Participant">Peserta sendiri</label></div></fieldset>
 <fieldset><label class="l" for="sid">ID kajian</label><p class="hint">Contoh: MHR-SWK-0142</p><input type="text" id="sid" name="sid" autocomplete="off" required></fieldset>
@@ -207,7 +208,7 @@ footer{color:var(--mute);font-size:13px}
 <fieldset><div class="opts"><label><input type="checkbox" id="red" name="red">Peserta melaporkan simptom amaran (sakit dada, sesak nafas teruk, pengsan, lemah sebelah badan, pelat)</label></div>
 <div class="alert red" id="redbox" hidden>Nasihatkan peserta hubungi <strong>999</strong> atau ke jabatan kecemasan sekarang. Rekod ini akan ditanda sebagai eskalasi keselamatan.</div></fieldset>
 <fieldset><label class="l" for="note">Catatan (tanpa maklumat pengenalan)</label><textarea id="note" name="note" maxlength="500"></textarea></fieldset>
-<div class="btns"><button type="submit" id="save">Simpan rekod</button><button type="button" class="ghost" id="ex">Isi contoh</button><button type="reset" class="ghost">Kosongkan</button></div>
+<div class="btns"><button type="submit" id="save">Simpan rekod</button><button type="button" class="ghost" id="ex">Isi contoh</button><button type="reset" class="ghost">Kosongkan</button><button type="button" class="ghost" id="canceledit" hidden>Batal edit</button></div>
 <div class="status" id="fs" role="status"></div>
 </form>
 </div></section>
@@ -250,7 +251,14 @@ STARTED_CHANGED:'Dimulakan / diubah',REVIEWED:'Disemak, tiada ubah',NOT_DISCUSSE
 const f=$('#f');
 function val(n){const e=f.querySelector(`[name="${n}"]:checked`);return e?e.value:''}
 function sync(){const d=val('done');$('#ifyes').hidden=d!=='YES';$('#ifno').hidden=!(d==='NO'||d==='BOOKED');$('#if90').hidden=val('tp')!=='D90';$('#redbox').hidden=!$('#red').checked}
-f.addEventListener('change',sync);f.addEventListener('reset',()=>setTimeout(()=>{sync();$('#fs').textContent=''},0));
+f.addEventListener('change',sync);f.addEventListener('reset',()=>setTimeout(()=>{sync();$('#fs').textContent='';endEdit()},0));
+function endEdit(){delete f.dataset.editId;$('#editbox').hidden=true;$('#canceledit').hidden=true;$('#save').textContent='Simpan rekod'}
+function startEdit(r){f.reset();setTimeout(()=>{const set=(n,v)=>{const e=f.querySelector(`[name="${n}"][value="${CSS.escape(String(v??''))}"]`);if(e)e.checked=true};
+ ['role','risk','tp','done','lvl','med','barrier','life','sat'].forEach(n=>set(n,r[n]));$('#sid').value=r.sid||'';$('#sdate').value=String(r.sdate||'').slice(0,10);$('#adate').value=String(r.adate||'').slice(0,10);
+ $$('[name=atype]').forEach(x=>x.checked=(r.atype||[]).includes(x.value));$('#loc').value=r.loc||'';$('#red').checked=!!r.red;$('#note').value=r.note||'';
+ if(r.sample)f.dataset.sample='1';else delete f.dataset.sample;sync();
+ f.dataset.editId=r._id;$('#editsid').textContent=r.sid;$('#editbox').hidden=false;$('#canceledit').hidden=false;$('#save').textContent='Kemaskini rekod';$('#fs').textContent='';
+ location.hash='#borang';setTimeout(()=>$('#editbox').scrollIntoView({behavior:'smooth',block:'start'}),50)},0)}
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const dayDiff=(a,b)=>{if(!a||!b)return null;const p=s=>{const [y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)};return Math.round((p(b)-p(a))/864e5)};
 $('#ex').addEventListener('click',()=>{f.reset();setTimeout(()=>{const set=(n,v)=>{const e=f.querySelector(`[name="${n}"][value="${v}"]`);if(e)e.checked=true};
@@ -279,8 +287,8 @@ f.addEventListener('submit',async e=>{e.preventDefault();
   barrier:(val('done')==='NO'||val('done')==='BOOKED')?val('barrier'):'',life:val('tp')==='D90'?val('life'):'',sat:val('tp')==='D90'?val('sat'):'',
   red:$('#red').checked,note:$('#note').value.trim().slice(0,500),sample:f.dataset.sample==='1',entry_date:today()};
  $('#save').disabled=true;st('#fs','Menyimpan…');
- try{const r=await api('add',{record:rec});if(!r.ok)throw new Error(r.error||'fail');st('#fs','Rekod disimpan. Lihat tab Analisis.');f.reset();delete f.dataset.sample;load()}
- catch(err){st('#fs',String(err.message)==='unauthorized'?'Kod akses tidak sah.':String(err.message)==='noapi'?'Backend belum disambung (lihat config.js).':'Gagal menyimpan. Cuba lagi.')}
+ try{const eid=f.dataset.editId;const r=eid?await api('update',{id:eid,record:rec}):await api('add',{record:rec});if(!r.ok)throw new Error(r.error||'fail');f.reset();delete f.dataset.sample;setTimeout(()=>st('#fs',eid?'Rekod dikemas kini.':'Rekod disimpan. Lihat tab Analisis.'),20);load()}
+ catch(err){st('#fs',String(err.message)==='unauthorized'?'Kod akses tidak sah.':String(err.message)==='noapi'?'Backend belum disambung (lihat config.js).':String(err.message)==='bad_action'?'Backend belum dikemas kini untuk fungsi edit.':String(err.message)==='not_found'?'Rekod tidak dijumpai (mungkin sudah dipadam).':'Gagal menyimpan. Cuba lagi.')}
  finally{$('#save').disabled=false}});
 
 function bars(el,items,total,cls=''){const t=total||Math.max(1,...items.map(i=>i[1]));
@@ -306,15 +314,17 @@ function render(){
  bars('#c-lvl',['1','2','3','4'].map(k=>['L'+k,yes.filter(r=>r.lvl===k).length]));
  bars('#c-med',count(yes,'med').map(([k,n])=>[L[k]||k,n]));
  const list=[...R].sort((a,b)=>String(b.created).localeCompare(String(a.created))).slice(0,60);
- $('#tbl tbody').innerHTML=list.length?list.map(r=>`<tr><td>${esc(String(r.created||'').slice(0,10))}</td><td>${esc(r.sid)}${r.sample?' <span class="tag">contoh</span>':''}</td><td>${esc(L[r.risk]||r.risk)}</td><td>${esc(L[r.tp]||r.tp)}</td><td>${esc(L[r.done]||r.done)}</td><td class="n">${esc(dayDiff(r.sdate,r.adate)??'')}</td><td>${r.lvl?'L'+esc(r.lvl):''}</td><td>${esc(r.role)}</td><td>${canWrite?`<button class="ghost" data-del="${esc(r._id)}" aria-label="Padam rekod">Padam</button>`:''}</td></tr>`).join(''):'<tr><td colspan="9">Belum ada rekod.</td></tr>';
+ $('#tbl tbody').innerHTML=list.length?list.map(r=>`<tr><td>${esc(String(r.created||'').slice(0,10))}</td><td>${esc(r.sid)}${r.sample?' <span class="tag">contoh</span>':''}</td><td>${esc(L[r.risk]||r.risk)}</td><td>${esc(L[r.tp]||r.tp)}</td><td>${esc(L[r.done]||r.done)}</td><td class="n">${esc(dayDiff(r.sdate,r.adate)??'')}</td><td>${r.lvl?'L'+esc(r.lvl):''}</td><td>${esc(r.role)}</td><td>${canWrite?`<div style="display:flex;gap:6px"><button class="ghost" data-edit="${esc(r._id)}" aria-label="Edit rekod ${esc(r.sid)}">Edit</button><button class="ghost" data-del="${esc(r._id)}" aria-label="Padam rekod ${esc(r.sid)}">Padam</button></div>`:''}</td></tr>`).join(''):'<tr><td colspan="9">Belum ada rekod.</td></tr>';
 }
 $('#incS').addEventListener('change',render);
-$('#tbl').addEventListener('click',async e=>{const id=e.target.closest('[data-del]')?.dataset.del;if(!id)return;
+$('#tbl').addEventListener('click',async e=>{const eid=e.target.closest('[data-edit]')?.dataset.edit;if(eid){const r=rows.find(x=>x._id===eid);if(r)startEdit(r);return}
+ const id=e.target.closest('[data-del]')?.dataset.del;if(!id)return;
  const b=e.target;if(b.dataset.confirm!=='1'){b.dataset.confirm='1';b.textContent='Pasti?';setTimeout(()=>{b.dataset.confirm='';b.textContent='Padam'},4000);return}
  try{const r=await api('delete',{id});if(!r.ok)throw 0;st('#ts','Rekod dipadam.');load()}catch{st('#ts','Tidak dapat memadam (perlu kod akses).')}});
 const cols=['sid','role','risk','tp','sdate','done','adate','days_to_action','atype','loc','lvl','med','barrier','life','sat','red','sample','entry_date','created'];
 function csv(){const q=v=>{const s=Array.isArray(v)?v.join('|'):String(v??'');return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
  const R=rows.filter(r=>$('#incS').checked||!r.sample);return [cols.join(',')].concat(R.map(r=>cols.map(c=>q(c==='days_to_action'?dayDiff(r.sdate,r.adate):r[c])).join(','))).join('\n')}
+$('#canceledit').addEventListener('click',()=>{f.reset();setTimeout(()=>st('#fs','Edit dibatalkan.'),20)});
 $('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(csv());st('#ts','CSV disalin.')}catch{st('#ts','Tidak dapat menyalin.')}});
 $('#csv').addEventListener('click',()=>{const b=new Blob(['﻿'+csv()],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='myheartrisk_followups_'+today()+'.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)});
 async function load(){if(!CFG.API_URL){st('#live','Backend belum disambung');render();return}
@@ -322,7 +332,8 @@ async function load(){if(!CFG.API_URL){st('#live','Backend belum disambung');ren
  st('#live','Memuatkan…');
  try{const r=await api('list');if(!r.ok)throw new Error(r.error);rows=r.rows||[];st('#live','Dikemas kini '+new Date().toLocaleTimeString('ms-MY')+' · '+rows.length+' rekod')}
  catch(err){st('#live',String(err.message)==='unauthorized'?'Kod akses tidak sah':'Ralat memuatkan data')}
- render()}
+ render();
+ const pe=new URLSearchParams(location.search).get('edit');if(pe){const r=rows.find(x=>x._id===pe);if(r){history.replaceState(null,'',location.pathname+'#borang');startEdit(r)}}}
 $('#reload').addEventListener('click',load);
 setInterval(()=>{if(!document.hidden&&location.hash==='#analisis')load()},60000);
 load();

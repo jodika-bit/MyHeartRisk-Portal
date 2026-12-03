@@ -114,7 +114,7 @@ th{color:var(--mute);font-weight:600;font-size:12.5px;white-space:nowrap}td.n,th
 
 <section class="card wide"><h2>Rekod</h2>
 <div class="tbar"><input type="search" id="q" placeholder="Cari ID kajian, lokasi, catatan…" style="flex:1;min-width:200px"><button type="button" class="ghost" id="csv">Muat turun CSV (ditapis)</button><span class="status" id="ts"></span></div>
-<div class="scroll"><table><thead><tr><th>Tarikh masuk</th><th>ID kajian</th><th>Risiko</th><th>Titik</th><th>Saringan</th><th>Tindakan</th><th class="n">Hari</th><th>Bukti</th><th>Lokasi</th><th>Halangan</th><th>Oleh</th></tr></thead><tbody id="tb"></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>Tarikh masuk</th><th>ID kajian</th><th>Risiko</th><th>Titik</th><th>Saringan</th><th>Tindakan</th><th class="n">Hari</th><th>Bukti</th><th>Lokasi</th><th>Halangan</th><th>Oleh</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
 <div class="pager"><button type="button" class="ghost" id="prev">‹ Sebelum</button><span id="pg"></span><button type="button" class="ghost" id="next">Seterusnya ›</button></div>
 </section>
 </div>
@@ -225,7 +225,7 @@ function renderArm(P){if(!ALLOC){$('#armOut').innerHTML='<p class="hint">Belum a
  $('#armOut').innerHTML=`<table><thead><tr><th>Strata</th><th>Kumpulan</th><th class="n">n</th><th class="n">Selesai</th><th class="n">%</th><th class="n">95% CI</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.lab)}</td><td>${esc(r.a)}</td><td class="n">${r.denom}</td><td class="n">${r.x}</td><td class="n">${r.p.toFixed(1)}</td><td class="n">${r.ci[0].toFixed(1)}–${r.ci[1].toFixed(1)}</td></tr>`).join('')}</tbody></table>${diff}`}
 function tableRows(R){const q=$('#q').value.trim().toLowerCase();return [...R].filter(r=>!q||[r.sid,r.loc,r.note,r.role].join(' ').toLowerCase().includes(q)).sort((a,b)=>String(b.created).localeCompare(String(a.created)))}
 function renderTable(R){const T=tableRows(R),per=25,pages=Math.max(1,Math.ceil(T.length/per));page=Math.min(page,pages-1);const S=T.slice(page*per,page*per+per);
- $('#tb').innerHTML=S.length?S.map(r=>`<tr><td>${esc(r.entry_date||String(r.created||'').slice(0,10))}</td><td>${esc(r.sid)}${r.sample?' <span class="pill">contoh</span>':''}</td><td>${esc(L[r.risk]||r.risk)}</td><td>${esc(L[r.tp]||r.tp)}</td><td>${esc(r.sdate)}</td><td>${esc(L[r.done]||r.done)}</td><td class="n">${esc(dd(r.sdate,r.adate)??'')}</td><td>${r.lvl?'L'+esc(r.lvl):''}</td><td>${esc(r.loc)}</td><td>${esc(L[r.barrier]||r.barrier)}</td><td>${esc(r.role)}</td></tr>`).join(''):'<tr><td colspan="11" class="empty">Tiada rekod.</td></tr>';
+ $('#tb').innerHTML=S.length?S.map(r=>`<tr><td>${esc(r.entry_date||String(r.created||'').slice(0,10))}</td><td>${esc(r.sid)}${r.sample?' <span class="pill">contoh</span>':''}</td><td>${esc(L[r.risk]||r.risk)}</td><td>${esc(L[r.tp]||r.tp)}</td><td>${esc(r.sdate)}</td><td>${esc(L[r.done]||r.done)}</td><td class="n">${esc(dd(r.sdate,r.adate)??'')}</td><td>${r.lvl?'L'+esc(r.lvl):''}</td><td>${esc(r.loc)}</td><td>${esc(L[r.barrier]||r.barrier)}</td><td>${esc(r.role)}</td><td><a class="pill" style="text-decoration:none;color:inherit" href="index.html?edit=${encodeURIComponent(r._id||r.id||'')}#borang">Edit</a></td></tr>`).join(''):'<tr><td colspan="12" class="empty">Tiada rekod.</td></tr>';
  $('#pg').textContent=`Halaman ${page+1} / ${pages} · ${T.length} rekod`}
 $('#prev').addEventListener('click',()=>{if(page>0){page--;renderTable(filtered())}});
 $('#next').addEventListener('click',()=>{page++;renderTable(filtered())});
