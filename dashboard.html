@@ -247,15 +247,15 @@ $('#csv').addEventListener('click',()=>{const q=v=>{const s=Array.isArray(v)?v.j
  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);st('#ts',T.length+' rekod dieksport')});
 
 function renderPilot(P){const S=MHR_PILOT.summary(P);const STEPS=['Templat & jadual siap','Senarai peserta & amaran klinikal',`D0 keputusan dihantar (${S.pct}%)`,'Susulan D7–D30','D90 + SUS','Laporan pilot'];
- const src=P.live?`Data langsung dari Google Sheet jadual mesej · dikemas kini ${esc(P.asOf)}`:`Snapshot ${esc(P.asOf)}${P.error?' (backend belum boleh membaca Sheet pilot)':' (masukkan kod akses untuk data langsung)'}`;
+ const src=P.live?`Data langsung dari Google Sheet Pemantauan Digital Nudge · dikemas kini ${esc(P.asOf)}`:`Snapshot ${esc(P.asOf)}${P.error?' (backend belum boleh membaca Sheet pilot)':' (masukkan kod akses untuk data langsung)'}`;
  $('#pilot').innerHTML=`<span class="badge"><i></i>Pilot draf sedang berjalan dengan baik</span>
  <h2 id="ptitle">Pilot Digital Nudge · Saringan Sarawak (pilot draf)</h2>
  <p class="hint">${src}. Data pilot berasingan daripada analisis RCT. <a href="pilot-slide.html">Buka slaid status pilot ›</a></p>
  <ol class="steps">${STEPS.map((t,i)=>`<li class="${i<S.stage?'done':i===S.stage?'now':''}">${esc(t)}</li>`).join('')}</ol>
  <div class="kpis" style="margin:14px 0 4px"><div class="kpi"><b>${S.n}</b><span>peserta pilot</span></div><div class="kpi hi"><b>${S.pct}%</b><span>terima keputusan D0 (${S.d0}/${S.n})</span></div>
  <div class="kpi"><b>${S.ref}</b><span>surat rujukan dihantar</span></div><div class="kpi ${P.urgent?'warn':''}"><b>${P.urgent}</b><span>amaran segera (telefon dahulu)</span></div>
- <div class="kpi ${P.d0Dated<S.n?'warn':''}"><b>${P.d0Dated}/${S.n}</b><span>tarikh D0 diisi (perlu untuk jadual susulan)</span></div></div>
- <div class="pgrid">${P.cohorts.map(c=>`<div><h3>${esc(c.k)} · ${c.n} peserta</h3>${S.sub(c)?`<p class="hint">${esc(S.sub(c))}</p>`:''}${c.steps.map(([l,v])=>`<div class="prow"><span>${esc(l)}</span><b>${v}/${c.n}</b><div class="t ${v?'':'todo'}"><i style="width:${(100*v/Math.max(c.n,1)).toFixed(1)}%"></i></div></div>`).join('')}</div>`).join('')}</div>`}
+ <div class="kpi ${P.d0Dated<S.n?'warn':''}"><b>${P.d0Dated}/${S.n}</b><span>tarikh D0 diisi (perlu untuk jadual susulan)</span></div>${S.outcome?`<div class="kpi"><b>${S.outcome.done}/${S.outcome.n}</b><span>sederhana + tinggi selesai tindakan 90 hari (${S.outcome.pct}%; ${S.outcome.verified} disahkan dokumen, ${S.outcome.d30Replied} balas D30)</span></div>`:''}</div>
+ <div class="pgrid">${P.cohorts.map(c=>`<div><h3>${esc(c.k)} · ${c.n} peserta</h3>${S.sub(c)?`<p class="hint">${esc(S.sub(c))}</p>`:''}${S.sites(c)?`<p class="hint">Tapak: ${esc(S.sites(c))}</p>`:''}${c.steps.map(([l,v])=>`<div class="prow"><span>${esc(l)}</span><b>${v}/${c.n}</b><div class="t ${v?'':'todo'}"><i style="width:${(100*v/Math.max(c.n,1)).toFixed(1)}%"></i></div></div>`).join('')}</div>`).join('')}</div>`}
 async function loadPilot(){renderPilot(await MHR_PILOT.load())}
 renderPilot(MHR_PILOT.SNAPSHOT);loadPilot();
 setInterval(()=>{if(!document.hidden&&KEY){load();loadPilot()}},120000);

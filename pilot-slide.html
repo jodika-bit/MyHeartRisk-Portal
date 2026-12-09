@@ -22,12 +22,12 @@ header h1{font:800 34px/1.1 "Plus Jakarta Sans";margin:6px 0 0}
 .badge i{width:9px;height:9px;border-radius:50%;background:#0b3b36}
 .logos{display:flex;gap:12px;align-items:center;background:#fff;border-radius:12px;padding:8px 12px}.logos img{height:44px}.logos img.n{height:34px}
 main{padding:22px 44px 10px;display:grid;grid-template-columns:1.05fr 1fr;gap:28px}
-.big{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.k{border:1px solid #e6e2f0;border-radius:14px;padding:14px 18px}
-.k b{display:block;font:800 46px/1 "Plus Jakarta Sans";color:#2e1a6e}.k.ok b{color:#0f766e}.k.red b{color:#c8102e}
-.k span{color:#5f5874;font-size:15px}
+.big{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.k{border:1px solid #e6e2f0;border-radius:14px;padding:10px 14px}
+.k b{display:block;font:800 34px/1.1 "Plus Jakarta Sans";color:#2e1a6e}.k.ok b{color:#0f766e}.k.red b{color:#c8102e}
+.k span{color:#5f5874;font-size:13px}
 h2{font:700 19px "Plus Jakarta Sans";margin:0 0 10px}
-.row{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin:9px 0;font-size:15px}
+.row{display:grid;grid-template-columns:1fr auto;gap:3px 10px;margin:6px 0;font-size:15px}
 .row b{font-variant-numeric:tabular-nums}
 .t{grid-column:1/-1;height:12px;border-radius:6px;background:#ece8f4;overflow:hidden}.t i{display:block;height:100%;background:#0f766e}
 .steps{display:flex;gap:6px;margin:16px 0 0;padding:0;list-style:none}
@@ -52,12 +52,7 @@ footer{padding:10px 44px 16px;color:#5f5874;font-size:13px;display:flex;justify-
   <div class="big" id="kpi"></div>
   <ol class="steps" id="steps"></ol>
   <h2 style="margin-top:18px">Langkah seterusnya</h2>
-  <ul class="next">
-   <li>Isi tarikh D0 untuk semua peserta supaya mesej susulan dijadualkan secara automatik.</li>
-   <li>Hantar susulan D7 (risiko rendah) dan D30 (sederhana + tinggi).</li>
-   <li>Uji jadual nudge (lengan intervensi) pada sebilangan kecil peserta.</li>
-   <li>Lengkapkan kelulusan templat Meta yang masih menunggu.</li>
-  </ul>
+  <ul class="next" id="next"></ul>
  </div>
  <div id="coh"></div>
 </main>
@@ -70,10 +65,15 @@ footer{padding:10px 44px 16px;color:#5f5874;font-size:13px;display:flex;justify-
 const esc=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 async function draw(){const P=await MHR_PILOT.load();const S=MHR_PILOT.summary(P);
 document.getElementById('asof').textContent=P.asOf+(P.live?' (langsung)':' (snapshot)');
-document.getElementById('kpi').innerHTML=`<div class="k"><b>${S.n}</b><span>peserta pilot</span></div><div class="k ok"><b>${S.pct}%</b><span>terima keputusan D0 (${S.d0}/${S.n})</span></div><div class="k"><b>${S.ref}</b><span>surat rujukan dihantar</span></div><div class="k red"><b>${P.urgent}</b><span>amaran segera, telefon dahulu</span></div>`;
+document.getElementById('kpi').innerHTML=`<div class="k"><b>${S.n}</b><span>peserta pilot</span></div><div class="k ok"><b>${S.pct}%</b><span>terima keputusan D0 (${S.d0}/${S.n})</span></div><div class="k"><b>${S.ref}</b><span>surat rujukan dihantar</span></div><div class="k red"><b>${P.urgent}</b><span>amaran segera, telefon dahulu</span></div>${S.outcome?`<div class="k"><b>${S.outcome.done}/${S.outcome.n}</b><span>selesai tindakan 90 hari (sederhana + tinggi)</span></div>`:''}`;
 document.getElementById('steps').innerHTML=['Templat & jadual','Senarai & amaran klinikal',`D0 dihantar (${S.pct}%)`,'Susulan D7–D30','D90 + SUS','Laporan pilot'].map((t,i)=>`<li class="${i<S.stage?'d':i===S.stage?'n':''}">${esc(t)}</li>`).join('');
-const short=c=>c.steps.filter(s=>!/SUS|Dokumen|D14|D35|D49|D56|D70/.test(s[0])||/^SUS/.test(s[0])).slice(0,6);
-document.getElementById('coh').innerHTML=P.cohorts.map(c=>`<div style="margin-bottom:14px"><h2>${esc(c.k)} · ${c.n} peserta</h2>${S.sub(c)?`<div style="color:#5f5874;font-size:14px;margin:-6px 0 4px">${esc(S.sub(c))}</div>`:''}${short(c).map(([l,v])=>`<div class="row"><span>${esc(l)}</span><b>${v}/${c.n}</b><div class="t"><i style="width:${(100*v/Math.max(c.n,1)).toFixed(1)}%"></i></div></div>`).join('')}</div>`).join('')}
+const short=c=>c.steps.filter(s=>!/SUS|Dokumen|D14|D35|D49|D56|D70/.test(s[0])||/^SUS/.test(s[0])).slice(0,4);
+const nx=[];if(P.d0Dated<S.n)nx.push(`Isi tarikh D0 untuk semua peserta (${P.d0Dated}/${S.n} diisi) supaya tarikh susulan dikira automatik.`);
+P.cohorts.forEach(c=>{const s=c.steps.find(x=>x[1]<c.n&&!/Dokumen|SUS dilengkapkan/.test(x[0]));if(s)nx.push(`${c.k}: hantar ${s[0]} kepada baki ${c.n-s[1]} peserta (${s[1]}/${c.n}).`);
+ const d30=c.steps.find(x=>/^D30/.test(x[0]));if(c.outcome&&d30&&d30[1]>c.outcome.d30Replied)nx.push(`Rekod jawapan D30 dalam tracker: ${c.outcome.d30Replied} daripada ${d30[1]} yang dihantar sudah direkod.`);});
+nx.push('Lengkapkan kelulusan templat Meta yang masih menunggu.');
+document.getElementById('next').innerHTML=nx.slice(0,4).map(t=>`<li>${esc(t)}</li>`).join('');
+document.getElementById('coh').innerHTML=P.cohorts.map(c=>`<div style="margin-bottom:14px"><h2>${esc(c.k)} · ${c.n} peserta</h2>${S.sub(c)||S.sites(c)?`<div style="color:#5f5874;font-size:14px;margin:-6px 0 4px">${esc([S.sub(c),S.sites(c)?'Tapak: '+S.sites(c):''].filter(Boolean).join(' · '))}</div>`:''}${short(c).map(([l,v])=>`<div class="row"><span>${esc(l)}</span><b>${v}/${c.n}</b><div class="t"><i style="width:${(100*v/Math.max(c.n,1)).toFixed(1)}%"></i></div></div>`).join('')}</div>`).join('')}
 draw();
 const fit=()=>{const s=document.getElementById('slide');const k=Math.min(1,(innerWidth-24)/1280);s.style.transform=`scale(${k})`;s.parentElement.style.height=(720*k+24)+'px'};addEventListener('resize',fit);fit();
 }
