@@ -78,6 +78,42 @@ fieldset{border:0;padding:0;margin:0 0 22px}legend,label.l{font-weight:600;displ
 .ahead{display:flex;gap:14px;align-items:flex-start;margin-bottom:10px}.ahead h2{margin:0}
 .secno{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--band);color:#fff;font:800 18px "Plus Jakarta Sans"}
 .subh{margin:26px 0 6px}
+#kebangsaan{--c-lo:#0f766e;--c-mo:#e0a326;--c-hi:#c8102e}
+.ig{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin:14px 0 6px}
+.igc{position:relative;border-radius:16px;padding:18px 18px 16px;color:#fff;display:flex;flex-direction:column;gap:2px;overflow:hidden}
+.igc b{font:800 clamp(30px,3.6vw,42px) "Plus Jakarta Sans";line-height:1.05}.igc>span{font-weight:600;font-size:14.5px}.igc small{opacity:.92;font-size:12.5px;margin-top:6px}
+.igc.c1{background:linear-gradient(135deg,#2e1a6e,#5b3fb5)}.igc.c2{background:linear-gradient(135deg,#0f766e,#14a394)}.igc.c3{background:linear-gradient(135deg,#a10d26,#e0506a)}.igc.c4{background:linear-gradient(135deg,#9a4508,#d9901c)}
+.igi{position:absolute;right:14px;top:12px;font-size:26px}
+.pg{height:8px;border-radius:5px;background:rgba(255,255,255,.3);margin-top:8px;overflow:hidden}.pg i{display:block;height:100%;background:#fff;border-radius:5px}
+.rk{display:flex;height:10px;border-radius:5px;overflow:hidden;margin-top:8px}.rk i{display:block;height:100%}.rk .lo{background:#5fd4c4}.rk .mo{background:#ffd27a}.rk .hi{background:#fff}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 4px 0 8px;vertical-align:-1px}
+#kebangsaan .dot.lo{background:var(--c-lo)}#kebangsaan .dot.mo{background:var(--c-mo)}#kebangsaan .dot.hi{background:var(--c-hi)}
+#kebangsaan .igc .dot.lo{background:#5fd4c4}#kebangsaan .igc .dot.mo{background:#ffd27a}#kebangsaan .igc .dot.hi{background:#fff}
+#kebangsaan .igc .dot:first-child,#kebangsaan .lg .dot:first-child,#kebangsaan .dn .dot{margin-left:0}
+.stw{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;margin-top:22px;align-items:start}
+@media(max-width:860px){.stw{grid-template-columns:minmax(0,1fr)}}
+.stl{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.sth{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}.sth h3{margin:0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{min-height:36px;padding:6px 12px;border:0;border-radius:0;background:transparent;color:var(--ink);font:600 13px Inter,sans-serif}
+.seg button[aria-pressed=true]{background:var(--band);color:#fff}
+.lg{margin:8px 0 6px}
+.stc{display:flex;flex-direction:column;gap:3px}
+.sr{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(92px,150px) 1fr 64px;gap:10px;align-items:center;padding:6px 8px;border-radius:9px;cursor:pointer;font-size:14px}
+.sr:hover{background:var(--blush)}.sr.on{background:var(--blush);box-shadow:inset 3px 0 0 var(--band);font-weight:700}.sr:focus-visible{outline:3px solid var(--focus)}
+.sb{height:18px;background:color-mix(in srgb,var(--line) 60%,transparent);border-radius:6px;overflow:hidden}
+.sf{display:flex;height:100%;border-radius:6px;overflow:hidden;min-width:3px}.sf i{display:block;height:100%}
+.sf .lo{background:var(--c-lo)}.sf .mo{background:var(--c-mo)}.sf .hi{background:var(--c-hi)}.sf .ce{background:#14a394}.sf .mh{background:linear-gradient(90deg,var(--c-mo),var(--c-hi))}
+.sv{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+@media(max-width:600px){.sr{grid-template-columns:96px 1fr 50px;gap:8px;padding:6px 4px;font-size:13px}.stl{padding:14px 12px}.seg button{padding:6px 8px;font-size:12px}}
+@media(prefers-reduced-motion:no-preference){.sf{animation:grow .6s ease-out both}@keyframes grow{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}}
+.std{position:sticky;top:72px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.std h3{margin:0 0 10px;font-size:22px}.eyb{margin:0;color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.dn{display:flex;gap:18px;align-items:center}
+.ring{flex:none;width:132px;height:132px;border-radius:50%;display:grid;place-items:center}
+.ring>span{width:92px;height:92px;border-radius:50%;background:var(--card);display:grid;place-content:center;text-align:center}.ring b{font:800 22px "Plus Jakarta Sans"}.ring small{font-size:11px;color:var(--mute);line-height:1.2}
+.dn ul{list-style:none;margin:0;padding:0;font-size:14px}.dn li{margin:6px 0}.dn li b{margin-left:6px}
+.dk{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 10px}.dk div{background:var(--blush);border-radius:10px;padding:10px 12px}.dk b{display:block;font:800 20px "Plus Jakarta Sans"}.dk span{font-size:12.5px;color:var(--mute)}
 .kv{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}.kv b{font-variant-numeric:tabular-nums;text-align:right}
 .band-note{margin-top:16px;background:var(--band);color:var(--bandink);border-radius:14px;padding:16px 20px;font-size:15px;line-height:1.55}.band-note b{color:#fff}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
@@ -246,37 +282,50 @@ footer{color:var(--mute);font-size:13px}
 <!-- Saringan kebangsaan: aggregate snapshot from the MyHeartRisk platform export (no IDs, names or phones). -->
 <div id="kebangsaan">
 <p class="hint">Saringan 26 Mei – 15 Dis 2026 di pusat NADI dalam 14 negeri; 1,586 peserta berisiko rendah. Angka agregat sahaja; tiada maklumat pengenalan peserta. Risiko = Framingham 10 tahun; peserta pernah serangan jantung (model ACS) dikira risiko tinggi.</p>
-<div class="kpis">
-<div class="kpi"><b>2,213</b><span>saringan (2,160 peserta)</span></div>
-<div class="kpi"><b>266</b><span>pusat NADI menyaring (24.2% daripada 1,099)</span></div>
-<div class="kpi"><b>374</b><span>risiko sederhana</span></div>
-<div class="kpi"><b>253</b><span>risiko tinggi (termasuk 39 pernah MI)</span></div>
-<div class="kpi"><b>627</b><span>sederhana + tinggi (28.3%)</span></div>
-<div class="kpi"><b>74%</b><span>daripada sasaran 848 peserta kajian rawak telah dikenal pasti</span></div>
+<div class="ig">
+<div class="igc c1"><span class="igi" aria-hidden="true">🩺</span><b>2,213</b><span>saringan</span><small>2,160 peserta unik</small></div>
+<div class="igc c2"><span class="igi" aria-hidden="true">📍</span><b>266</b><span>pusat NADI menyaring</span><div class="pg"><i style="width:24.2%"></i></div><small>24.2% daripada 1,099 pusat · 14 negeri</small></div>
+<div class="igc c3"><span class="igi" aria-hidden="true">❤️</span><b>627</b><span>sederhana + tinggi (28.3%)</span>
+<div class="rk" role="img" aria-label="Rendah 1,586, sederhana 374, tinggi 253"><i class="lo" style="flex:1586" title="Rendah 1,586 (71.7%)"></i><i class="mo" style="flex:374" title="Sederhana 374 (16.9%)"></i><i class="hi" style="flex:253" title="Tinggi 253 (11.4%)"></i></div>
+<small><span class="dot lo"></span>1,586 rendah <span class="dot mo"></span>374 sederhana <span class="dot hi"></span>253 tinggi*</small></div>
+<div class="igc c4"><span class="igi" aria-hidden="true">🎯</span><b>74%</b><span>sasaran kajian rawak dikenal pasti</span><div class="pg"><i style="width:73.9%"></i></div><small>627 / 848 peserta sederhana + tinggi</small></div>
 </div>
-<div class="grid2">
-<div><h3>Saringan mengikut negeri</h3><div class="scroll"><table class="stack"><thead><tr><th>Negeri</th><th>Saringan</th><th>Pusat NADI</th></tr></thead><tbody>
-<tr><td>Sarawak</td><td>811</td><td>70</td></tr>
-<tr><td>Selangor</td><td>339</td><td>32</td></tr>
-<tr><td>Johor</td><td>265</td><td>31</td></tr>
-<tr><td>Pahang</td><td>211</td><td>19</td></tr>
-<tr><td>Sabah</td><td>162</td><td>26</td></tr>
-<tr><td>Perak</td><td>87</td><td>23</td></tr>
-<tr><td>Melaka</td><td>86</td><td>15</td></tr>
-<tr><td>W.P.</td><td>71</td><td>8</td></tr>
-<tr><td>Negeri Sembilan</td><td>63</td><td>13</td></tr>
-<tr><td>Pulau Pinang</td><td>48</td><td>5</td></tr>
-<tr><td>Kedah</td><td>43</td><td>12</td></tr>
-<tr><td>Terengganu</td><td>12</td><td>6</td></tr>
-<tr><td>Perlis</td><td>11</td><td>3</td></tr>
-<tr><td>Kelantan</td><td>4</td><td>3</td></tr>
-</tbody></table></div></div>
-<div><h3>Nota</h3><ul class="hint" style="padding-inline-start:1.2em;line-height:1.6">
-<li>253 risiko tinggi termasuk 39 peserta pernah serangan jantung yang dinilai dengan model ACS.</li>
-<li>627 peserta sederhana + tinggi dikenal pasti semasa saringan; pendaftaran ke kajian rawak memerlukan persetujuan peserta.</li>
-<li>Sarawak menyumbang 811 saringan (36.6%) daripada 70 pusat NADI.</li>
-</ul></div>
+<p class="hint">* Tinggi termasuk 39 peserta pernah serangan jantung (model ACS). Pendaftaran ke kajian rawak memerlukan persetujuan peserta.</p>
+<div class="stw">
+<div class="stl">
+<div class="sth"><h3>Saringan mengikut negeri</h3>
+<div class="seg" role="group" aria-label="Paparan carta"><button type="button" data-m="n" aria-pressed="true">Saringan</button><button type="button" data-m="c" aria-pressed="false">Pusat NADI</button><button type="button" data-m="r" aria-pressed="false">% sederhana + tinggi</button></div></div>
+<p class="hint lg"><span class="dot lo"></span>Rendah <span class="dot mo"></span>Sederhana <span class="dot hi"></span>Tinggi · Klik negeri untuk butiran.</p>
+<div id="stchart" class="stc"></div>
 </div>
+<aside id="stdet" class="std" aria-live="polite"></aside>
+</div>
+<script>
+{
+const ST=[{"s": "Sarawak", "n": 811, "c": 70, "p": 796, "lo": 542, "mo": 154, "hi": 115, "top": ["Saringan Kesihatan Jantung Rumah Panjang Zon 7 - Rumah Danau", "Salim", "Kampung Gedong"]}, {"s": "Selangor", "n": 339, "c": 32, "p": 328, "lo": 260, "mo": 56, "hi": 23, "top": ["Saringan Kesihatan SMK Setapak", "Pekan Kuala Kubu Baru", "Felda Sungai Tengi"]}, {"s": "Johor", "n": 265, "c": 31, "p": 254, "lo": 208, "mo": 30, "hi": 27, "top": ["Rumah Pangsa Taman Cendana", "Taman Desa Rakyat Perdana", "Ayer Hitam"]}, {"s": "Pahang", "n": 211, "c": 19, "p": 210, "lo": 150, "mo": 43, "hi": 18, "top": ["Felda Jengka 16", "Kampung Bukit Rang Pulau Tawar", "Felda Sungai Retang"]}, {"s": "Sabah", "n": 162, "c": 26, "p": 160, "lo": 127, "mo": 22, "hi": 13, "top": ["PPR Taman Mesra", "Kota Kinabatangan", "Kampung Pelangi (Taman Eng Ann)"]}, {"s": "Perak", "n": 87, "c": 23, "p": 84, "lo": 49, "mo": 15, "hi": 23, "top": ["Felda Gunung Besout 5", "Pekan Chenderiang", "Felda Gunung Besout 2"]}, {"s": "Melaka", "n": 86, "c": 15, "p": 86, "lo": 62, "mo": 14, "hi": 10, "top": ["Taman Paya Dalam", "Taman Seri Lubuk Redan", "Kampung Pegoh"]}, {"s": "W.P. (KL/Putrajaya/Labuan)", "n": 71, "c": 8, "p": 65, "lo": 62, "mo": 5, "hi": 4, "top": ["PPR Hiliran Ampang", "Presint 9 Fasa 3", "Presint 9 Fasa 10"]}, {"s": "Negeri Sembilan", "n": 63, "c": 13, "p": 63, "lo": 46, "mo": 11, "hi": 6, "top": ["Chuah", "Kg Tenai", "Pekan Lukut"]}, {"s": "Pulau Pinang", "n": 48, "c": 5, "p": 46, "lo": 36, "mo": 9, "hi": 3, "top": ["Seri Delima", "Bayan Lepas", "Batu Lancang"]}, {"s": "Kedah", "n": 43, "c": 12, "p": 41, "lo": 23, "mo": 10, "hi": 10, "top": ["Bukit Selambau", "Pekan Kampung Lalang", "Taman Pekan Baru"]}, {"s": "Terengganu", "n": 12, "c": 6, "p": 12, "lo": 8, "mo": 3, "hi": 1, "top": ["Kg Petai Bubus", "Kg. Sentul Patah", "Kampung Che Lijah"]}, {"s": "Perlis", "n": 11, "c": 3, "p": 11, "lo": 10, "mo": 1, "hi": 0, "top": ["Felda Rimba Mas", "Felda Chuping", "Beseri"]}, {"s": "Kelantan", "n": 4, "c": 3, "p": 4, "lo": 3, "mo": 1, "hi": 0, "top": ["Kampung Pantai Sabak", "Kampung Meranti", "Bandar Baru Bukit Bunga"]}];
+const fmt=n=>n.toLocaleString('en-US'), esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TOT=ST.reduce((a,b)=>a+b.n,0); let mode='n', sel=ST[0].s;
+const val=d=>mode==='n'?d.n:mode==='c'?d.c:100*(d.mo+d.hi)/d.n;
+function draw(){
+ const rows=[...ST].sort((a,b)=>val(b)-val(a)); const mx=Math.max(...rows.map(val));
+ document.getElementById('stchart').innerHTML=rows.map(d=>{const w=100*val(d)/mx;
+  const inner=mode==='n'?`<i class="lo" style="flex:${d.lo}"></i><i class="mo" style="flex:${d.mo}"></i><i class="hi" style="flex:${d.hi}"></i>`:mode==='c'?`<i class="ce" style="flex:1"></i>`:`<i class="mh" style="flex:1"></i>`;
+  const lab=mode==='n'?fmt(d.n):mode==='c'?d.c:val(d).toFixed(1)+'%'+(d.n<20?'*':'');
+  return `<button type="button" class="sr${d.s===sel?' on':''}" data-s="${esc(d.s)}" aria-pressed="${d.s===sel}"><span class="sn">${esc(d.s.replace(' (KL/Putrajaya/Labuan)',''))}</span><span class="sb"><span class="sf" style="width:${w.toFixed(1)}%">${inner}</span></span><span class="sv">${lab}</span></button>`}).join('');
+ document.querySelector('#kebangsaan .lg').innerHTML=mode==='n'?'<span class="dot lo"></span>Rendah <span class="dot mo"></span>Sederhana <span class="dot hi"></span>Tinggi · Klik negeri untuk butiran.':mode==='c'?'Bilangan pusat NADI yang telah menyaring · Klik negeri untuk butiran.':'Peratus saringan berisiko sederhana + tinggi · * kurang 20 saringan, tafsir dengan berhati-hati.';
+ detail()}
+function detail(){const d=ST.find(x=>x.s===sel);const mh=d.mo+d.hi,pc=x=>(100*x/d.n).toFixed(1);
+ const deg=a=>360*a/d.n, g=`conic-gradient(var(--c-lo) 0 ${deg(d.lo)}deg,var(--c-mo) 0 ${deg(d.lo+d.mo)}deg,var(--c-hi) 0 360deg)`;
+ document.getElementById('stdet').innerHTML=`<p class="eyb">Negeri dipilih</p><h3>${esc(d.s)}</h3>
+ <div class="dn"><div class="ring" style="background:${g}"><span><b>${pc(mh)}%</b><small>sederhana + tinggi</small></span></div>
+ <ul><li><span class="dot lo"></span>Rendah <b>${fmt(d.lo)}</b></li><li><span class="dot mo"></span>Sederhana <b>${fmt(d.mo)}</b></li><li><span class="dot hi"></span>Tinggi <b>${fmt(d.hi)}</b></li></ul></div>
+ <div class="dk"><div><b>${fmt(d.n)}</b><span>saringan (${(100*d.n/TOT).toFixed(1)}% nasional)</span></div><div><b>${d.c}</b><span>pusat NADI</span></div><div><b>${(d.n/d.c).toFixed(1)}</b><span>saringan / pusat</span></div><div><b>${fmt(mh)}</b><span>sederhana + tinggi</span></div></div>
+ <p class="hint">Lokasi saringan teratas: ${d.top.map(esc).join(' · ')}</p>`}
+document.getElementById('stchart').addEventListener('click',e=>{const b=e.target.closest('.sr');if(!b)return;sel=b.dataset.s;draw();if(matchMedia('(max-width:860px)').matches)document.getElementById('stdet').scrollIntoView({behavior:'smooth',block:'start'})});
+document.querySelectorAll('#kebangsaan .seg button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;document.querySelectorAll('#kebangsaan .seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()}));
+draw();
+}
+</script>
 </div>
 </div>
 <div class="asec" id="a2"><div class="ahead"><span class="secno">2</span><div><h2>Sosiodemografi</h2><p class="hint">Profil 2,213 saringan (n = saringan, bukan peserta unik). Angka agregat sahaja.</p></div></div>
