@@ -70,7 +70,21 @@ th{font-weight:600;color:var(--mute);font-size:13px}td.n{text-align:right;white-
 form{max-width:720px}
 fieldset{border:0;padding:0;margin:0 0 22px}legend,label.l{font-weight:600;display:block;margin-bottom:6px}
 .hint{color:var(--mute);font-size:13.5px;margin:2px 0 8px}
-#pilotsw{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--ok);border-radius:16px;padding:18px 20px;margin-bottom:40px}
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}
+.subnav a{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none;font:600 14px Inter,sans-serif}
+.subnav a b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--band);color:#fff;font-size:12px}
+.subnav a:hover{border-color:var(--band)}
+.asec{border-top:1px solid var(--line);margin-top:34px;padding-top:26px;scroll-margin-top:72px}
+.ahead{display:flex;gap:14px;align-items:flex-start;margin-bottom:10px}.ahead h2{margin:0}
+.secno{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--band);color:#fff;font:800 18px "Plus Jakarta Sans"}
+.subh{margin:26px 0 6px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.cards.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}.card h3{margin:0 0 8px;font-size:16px}
+.sbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:baseline;margin:9px 0;font-size:13.5px}
+.sbar .t{grid-column:1/-1;order:3;height:10px;background:var(--blush);border-radius:6px;overflow:hidden}.sbar .t i{display:block;height:100%;background:var(--band);border-radius:6px}
+.sbar.hi .t i{background:var(--red)}.sbar .v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;}.sbar small{color:var(--mute)}
+#pilotsw{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--ok);border-radius:16px;padding:18px 20px;margin-bottom:24px}
 #pilotsw .badge{display:inline-flex;gap:8px;align-items:center;font:700 13px Inter;color:var(--ok);background:light-dark(#e3f5f2,#123a35);padding:4px 12px;border-radius:999px;margin-bottom:8px}
 #pilotsw .badge i{width:9px;height:9px;border-radius:50%;background:var(--ok)}
 #pilotsw .kpi.hi b{color:var(--ok)}#pilotsw .kpi.warn b{color:var(--red)}
@@ -223,9 +237,12 @@ footer{color:var(--mute);font-size:13px}
 </div></section>
 
 <section id="v-analisis" class="band" hidden><div class="wrap">
+<nav class="subnav" aria-label="Bahagian analisis">
+<a href="#a1"><b>1</b> Dashboard peserta</a><a href="#a2"><b>2</b> Sosiodemografi</a><a href="#a3"><b>3</b> Analisis risiko</a><a href="#a4"><b>4</b> Rekod digital nudge</a><a href="#a5"><b>5</b> Analisis data susulan</a>
+</nav>
+<div class="asec" id="a1"><div class="ahead"><span class="secno">1</span><div><h2>Dashboard peserta</h2><p class="hint">Saringan kebangsaan MyHeartRisk@NADI · <span class="tag">Data eksport 21 Dis 2026</span></p></div></div>
 <!-- Saringan kebangsaan: aggregate snapshot from the MyHeartRisk platform export (no IDs, names or phones). -->
-<div id="kebangsaan" style="margin-bottom:40px">
-<h2>Saringan kebangsaan MyHeartRisk@NADI <span class="tag">Data eksport 21 Dis 2026</span></h2>
+<div id="kebangsaan">
 <p class="hint">Saringan 26 Mei – 15 Dis 2026 di pusat NADI dalam 14 negeri; 1,586 peserta berisiko rendah. Angka agregat sahaja; tiada maklumat pengenalan peserta. Risiko = Framingham 10 tahun; peserta pernah serangan jantung (model ACS) dikira risiko tinggi.</p>
 <div class="kpis">
 <div class="kpi"><b>2,213</b><span>saringan (2,160 peserta)</span></div>
@@ -259,11 +276,111 @@ footer{color:var(--mute);font-size:13px}
 </ul></div>
 </div>
 </div>
+</div>
+<div class="asec" id="a2"><div class="ahead"><span class="secno">2</span><div><h2>Sosiodemografi</h2><p class="hint">Profil 2,213 saringan (n = saringan, bukan peserta unik). Angka agregat sahaja.</p></div></div>
+<div class="kpis">
+<div class="kpi"><b>2,160</b><span>peserta unik</span></div>
+<div class="kpi"><b>44.2</b><span>umur purata (median 43)</span></div>
+<div class="kpi"><b>66%</b><span>perempuan (1,469)</span></div>
+<div class="kpi"><b>26.5</b><span>BMI median (kg/m²)</span></div>
+</div>
+<div class="cards">
+<div class="card"><h3>Jantina</h3>
+<div class="sbar "><span>Perempuan</span><div class="t"><i style="width:66.4%"></i></div><span class="v">1,469 <small>(66.4%)</small></span></div>
+<div class="sbar "><span>Lelaki</span><div class="t"><i style="width:33.6%"></i></div><span class="v">744 <small>(33.6%)</small></span></div>
+</div>
+<div class="card"><h3>Kumpulan umur</h3>
+<div class="sbar "><span>Bawah 30</span><div class="t"><i style="width:18.1%"></i></div><span class="v">400 <small>(18.1%)</small></span></div>
+<div class="sbar "><span>30–39</span><div class="t"><i style="width:23.2%"></i></div><span class="v">513 <small>(23.2%)</small></span></div>
+<div class="sbar "><span>40–49</span><div class="t"><i style="width:22.5%"></i></div><span class="v">498 <small>(22.5%)</small></span></div>
+<div class="sbar "><span>50–59</span><div class="t"><i style="width:16.0%"></i></div><span class="v">354 <small>(16.0%)</small></span></div>
+<div class="sbar "><span>60 ke atas</span><div class="t"><i style="width:20.2%"></i></div><span class="v">448 <small>(20.2%)</small></span></div>
+<p class="hint">Termasuk 74 peserta berumur bawah 18 tahun.</p></div>
+<div class="card"><h3>Etnik</h3>
+<div class="sbar "><span>Melayu</span><div class="t"><i style="width:70.9%"></i></div><span class="v">1,568 <small>(70.9%)</small></span></div>
+<div class="sbar "><span>Bumiputera Sarawak</span><div class="t"><i style="width:16.4%"></i></div><span class="v">362 <small>(16.4%)</small></span></div>
+<div class="sbar "><span>Bumiputera Sabah</span><div class="t"><i style="width:6.3%"></i></div><span class="v">139 <small>(6.3%)</small></span></div>
+<div class="sbar "><span>Cina</span><div class="t"><i style="width:3.5%"></i></div><span class="v">77 <small>(3.5%)</small></span></div>
+<div class="sbar "><span>Lain-lain</span><div class="t"><i style="width:1.4%"></i></div><span class="v">32 <small>(1.4%)</small></span></div>
+<div class="sbar "><span>India</span><div class="t"><i style="width:1.0%"></i></div><span class="v">22 <small>(1.0%)</small></span></div>
+<div class="sbar "><span>Tidak dinyatakan</span><div class="t"><i style="width:0.6%"></i></div><span class="v">13 <small>(0.6%)</small></span></div>
+</div>
+<div class="card"><h3>Tahap pendidikan</h3>
+<div class="sbar "><span>Tiada pendidikan formal</span><div class="t"><i style="width:5.2%"></i></div><span class="v">116 <small>(5.2%)</small></span></div>
+<div class="sbar "><span>Rendah</span><div class="t"><i style="width:7.9%"></i></div><span class="v">175 <small>(7.9%)</small></span></div>
+<div class="sbar "><span>Menengah</span><div class="t"><i style="width:51.4%"></i></div><span class="v">1,138 <small>(51.4%)</small></span></div>
+<div class="sbar "><span>Teknikal / vokasional</span><div class="t"><i style="width:7.6%"></i></div><span class="v">169 <small>(7.6%)</small></span></div>
+<div class="sbar "><span>Universiti / kolej</span><div class="t"><i style="width:27.8%"></i></div><span class="v">615 <small>(27.8%)</small></span></div>
+</div>
+<div class="card"><h3>Pekerjaan</h3>
+<div class="sbar "><span>Suri rumah</span><div class="t"><i style="width:29.5%"></i></div><span class="v">652 <small>(29.5%)</small></span></div>
+<div class="sbar "><span>Pesara / tidak bekerja</span><div class="t"><i style="width:21.1%"></i></div><span class="v">468 <small>(21.1%)</small></span></div>
+<div class="sbar "><span>Pekerjaan asas</span><div class="t"><i style="width:13.6%"></i></div><span class="v">302 <small>(13.6%)</small></span></div>
+<div class="sbar "><span>Profesional</span><div class="t"><i style="width:10.8%"></i></div><span class="v">240 <small>(10.8%)</small></span></div>
+<div class="sbar "><span>Perkhidmatan &amp; jualan</span><div class="t"><i style="width:10.4%"></i></div><span class="v">230 <small>(10.4%)</small></span></div>
+<div class="sbar "><span>Pertanian / perikanan</span><div class="t"><i style="width:5.0%"></i></div><span class="v">110 <small>(5.0%)</small></span></div>
+<div class="sbar "><span>Perkeranian</span><div class="t"><i style="width:4.4%"></i></div><span class="v">98 <small>(4.4%)</small></span></div>
+<div class="sbar "><span>Lain-lain pekerjaan</span><div class="t"><i style="width:5.1%"></i></div><span class="v">113 <small>(5.1%)</small></span></div>
+</div>
+<div class="card"><h3>Status perkahwinan</h3>
+<div class="sbar "><span>Berkahwin</span><div class="t"><i style="width:68.3%"></i></div><span class="v">1,511 <small>(68.3%)</small></span></div>
+<div class="sbar "><span>Bujang</span><div class="t"><i style="width:21.7%"></i></div><span class="v">480 <small>(21.7%)</small></span></div>
+<div class="sbar "><span>Balu / duda</span><div class="t"><i style="width:4.2%"></i></div><span class="v">94 <small>(4.2%)</small></span></div>
+<div class="sbar "><span>Lain-lain</span><div class="t"><i style="width:3.3%"></i></div><span class="v">72 <small>(3.3%)</small></span></div>
+<div class="sbar "><span>Bercerai</span><div class="t"><i style="width:2.2%"></i></div><span class="v">48 <small>(2.2%)</small></span></div>
+<div class="sbar "><span>Berpisah</span><div class="t"><i style="width:0.4%"></i></div><span class="v">8 <small>(0.4%)</small></span></div>
+</div>
+<div class="card"><h3>Indeks jisim tubuh (BMI)</h3>
+<div class="sbar "><span>Kurang berat (&lt;18.5)</span><div class="t"><i style="width:4.4%"></i></div><span class="v">97 <small>(4.4%)</small></span></div>
+<div class="sbar "><span>Normal (18.5–24.9)</span><div class="t"><i style="width:34.7%"></i></div><span class="v">765 <small>(34.7%)</small></span></div>
+<div class="sbar "><span>Berlebihan berat (25–29.9)</span><div class="t"><i style="width:33.6%"></i></div><span class="v">741 <small>(33.6%)</small></span></div>
+<div class="sbar "><span>Obes (≥30)</span><div class="t"><i style="width:27.3%"></i></div><span class="v">602 <small>(27.3%)</small></span></div>
+<p class="hint">Kategori WHO; 8 bacaan BMI luar julat tidak dikira.</p></div>
+<div class="card"><h3>Status merokok</h3>
+<div class="sbar"><span>Tidak pernah</span><div class="t"><i style="width:87.4%"></i></div><span class="v">1,935 <small>(87.4%)</small></span></div>
+<div class="sbar"><span>Perokok semasa</span><div class="t"><i style="width:7.4%"></i></div><span class="v">163 <small>(7.4%)</small></span></div>
+<div class="sbar"><span>Tidak pasti</span><div class="t"><i style="width:2.9%"></i></div><span class="v">64 <small>(2.9%)</small></span></div>
+<div class="sbar"><span>Bekas perokok</span><div class="t"><i style="width:2.3%"></i></div><span class="v">51 <small>(2.3%)</small></span></div>
+</div>
+</div>
+</div>
+<div class="asec" id="a3"><div class="ahead"><span class="secno">3</span><div><h2>Analisis risiko</h2><p class="hint">Kategori risiko, faktor risiko dan kumpulan yang paling memerlukan susulan.</p></div></div>
+<div class="cards two">
+<div class="card"><h3>Taburan risiko jantung 10 tahun</h3>
+<div class="sbar "><span>Rendah</span><div class="t"><i style="width:71.7%;background:#0f766e"></i></div><span class="v">1,586 <small>(71.7%)</small></span></div>
+<div class="sbar "><span>Sederhana</span><div class="t"><i style="width:16.9%;background:#d97706"></i></div><span class="v">374 <small>(16.9%)</small></span></div>
+<div class="sbar "><span>Tinggi (termasuk 39 pernah MI)</span><div class="t"><i style="width:11.4%;background:#c8102e"></i></div><span class="v">253 <small>(11.4%)</small></span></div>
+<p class="hint">Framingham (FRS). Peserta pernah serangan jantung dinilai dengan model ACS dan dikira risiko tinggi.</p></div>
+<div class="card"><h3>Faktor risiko semasa saringan</h3>
+<div class="sbar hi"><span>Tekanan darah sistolik ≥140 mmHg</span><div class="t"><i style="width:18.0%"></i></div><span class="v">399 <small>(18.0%)</small></span></div>
+<div class="sbar hi"><span>Hipertensi diketahui</span><div class="t"><i style="width:16.3%"></i></div><span class="v">361 <small>(16.3%)</small></span></div>
+<div class="sbar hi"><span>Disyaki hipertensi belum didiagnosis</span><div class="t"><i style="width:11.9%"></i></div><span class="v">264 <small>(11.9%)</small></span></div>
+<div class="sbar hi"><span>Diabetes</span><div class="t"><i style="width:11.3%"></i></div><span class="v">251 <small>(11.3%)</small></span></div>
+<div class="sbar hi"><span>Perokok semasa</span><div class="t"><i style="width:7.4%"></i></div><span class="v">163 <small>(7.4%)</small></span></div>
+<div class="sbar hi"><span>Obes (BMI ≥30)</span><div class="t"><i style="width:27.2%"></i></div><span class="v">602 <small>(27.2%)</small></span></div>
+<div class="sbar hi"><span>Pernah serangan jantung</span><div class="t"><i style="width:1.8%"></i></div><span class="v">39 <small>(1.8%)</small></span></div>
+<div class="sbar hi"><span>Mengambil statin</span><div class="t"><i style="width:8.7%"></i></div><span class="v">192 <small>(8.7%)</small></span></div>
+<p class="hint">Peratus daripada 2,213 saringan.</p></div>
+<div class="card"><h3>Sederhana + tinggi mengikut jantina</h3>
+<div class="sbar hi"><span>Lelaki</span><div class="t"><i style="width:43.5%"></i></div><span class="v">43.5% <small>(324/744)</small></span></div>
+<div class="sbar hi"><span>Perempuan</span><div class="t"><i style="width:20.6%"></i></div><span class="v">20.6% <small>(303/1,469)</small></span></div>
+<p class="hint">Lelaki hanya 34% daripada yang disaring, tetapi lebih separuh daripada kumpulan sasaran.</p></div>
+<div class="card"><h3>Sederhana + tinggi mengikut umur</h3>
+<div class="sbar hi"><span>Bawah 30</span><div class="t"><i style="width:2.2%"></i></div><span class="v">2.2% <small>(9/400)</small></span></div>
+<div class="sbar hi"><span>30–39</span><div class="t"><i style="width:4.5%"></i></div><span class="v">4.5% <small>(23/513)</small></span></div>
+<div class="sbar hi"><span>40–49</span><div class="t"><i style="width:14.3%"></i></div><span class="v">14.3% <small>(71/498)</small></span></div>
+<div class="sbar hi"><span>50–59</span><div class="t"><i style="width:41.8%"></i></div><span class="v">41.8% <small>(148/354)</small></span></div>
+<div class="sbar hi"><span>60 ke atas</span><div class="t"><i style="width:83.9%"></i></div><span class="v">83.9% <small>(376/448)</small></span></div>
+<p class="hint">Risiko meningkat tajam selepas umur 50.</p></div>
+</div>
+<p class="hint" style="margin-top:14px">Bagi 83% saringan, kolesterol tidak diukur; FRS menggunakan nilai lipid lalai (FRS bukan makmal). Bukan diagnosis.</p>
+</div>
+<div class="asec" id="a4"><div class="ahead"><span class="secno">4</span><div><h2>Rekod digital nudge</h2><p class="hint">Penjejakan penghantaran dan respons WhatsApp bagi pilot yang sedang berjalan.</p></div></div>
 <!-- Pilot Sarawak (Digital Nudge SRWK): rendered from pilot.js (counts only; live with access code). -->
-<section id="pilotsw" aria-labelledby="ptitle-sw"></section>
+<section id="pilotsw" class="pilotcard" aria-labelledby="ptitle-sw"></section>
 <!-- Pilot SMK Setapak: static aggregate snapshot (no IDs, names or phones). Source: MyHeartRisk-Digital-Nudge docs/pilot/SMKS -->
-<div id="smks" style="margin-bottom:40px">
-<h2>Pilot SMK Setapak <span class="tag">Kemas kini 21 Dis 2026, 4 ptg</span></h2>
+<div id="smks">
+<h3 class="subh">Pilot SMK Setapak <span class="tag">Kemas kini 21 Dis 2026, 4 ptg</span></h3>
 <p class="hint">Saringan 19 Nov 2026 · nudge WhatsApp bermula 2 Dis 2026. Angka agregat sahaja; tiada maklumat pengenalan peserta. Log operasi, bukan analisis keberkesanan (n kecil).</p>
 <div class="kpis">
 <div class="kpi"><b>56</b><span>peserta disaring</span></div>
@@ -300,7 +417,9 @@ footer{color:var(--mute);font-size:13px}
 </div>
 <p class="hint" style="margin-top:14px">Maksimum satu mesej berjadual sehari bagi setiap peserta. Dashboard saringan kebangsaan: <a href="https://jodika-bit.github.io/MyHeartRisk_Dashboard/">MyHeartRisk Dashboard ↗</a></p>
 </div>
-<h2 id="atitle">Analisis langsung</h2>
+</div>
+<div class="asec" id="a5"><div class="ahead"><span class="secno">5</span><div><h2>Analisis data susulan</h2><p class="hint">Data borang Hari 30 / Hari 90 / semakan klinik. Masukkan kod akses pasukan di tab Borang data untuk data langsung.</p></div></div>
+<h3 id="atitle" class="subh">Analisis langsung</h3>
 <div class="toolbar"><label><input type="checkbox" id="incS" checked> Sertakan data contoh</label><span class="tag" id="live">Memuatkan…</span><button type="button" class="ghost" id="reload">Muat semula</button></div>
 <div class="kpis" id="kpis"></div>
 <div class="grid2">
@@ -316,6 +435,7 @@ footer{color:var(--mute);font-size:13px}
 <div class="btns" style="margin-bottom:12px"><button type="button" class="ghost" id="csv">Muat turun CSV</button><button type="button" class="ghost" id="copy">Salin CSV</button></div>
 <div class="scroll"><table class="stack" id="tbl"><thead><tr><th>Masa</th><th>ID kajian</th><th>Risiko</th><th>Titik</th><th>Tindakan</th><th>Hari ke tindakan</th><th>Bukti</th><th>Oleh</th><th></th></tr></thead><tbody></tbody></table></div>
 <div class="status" id="ts" role="status"></div>
+</div>
 </div></section>
 </main>
 <footer class="band"><div class="wrap"><div class="partners" style="margin-bottom:12px"><img src="assets/mhr_heart.png" alt="MyHeartRisk" style="height:44px"><img src="assets/partners.png" alt="UiTM, CARE Institute, MCMC" style="height:36px;background:#fff;border-radius:6px;padding:2px"><img class="nadi" src="assets/nadi.png" alt="NADI" style="height:30px;background:#fff;border-radius:6px;padding:2px"></div>NADI–MyHeartRisk · CARE Institute, Universiti Teknologi MARA · Untuk kegunaan kajian. Bukan alat diagnosis.</div></footer>
