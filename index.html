@@ -71,6 +71,16 @@ th{font-weight:600;color:var(--mute);font-size:13px}td.n{text-align:right;white-
 form{max-width:720px}
 fieldset{border:0;padding:0;margin:0 0 22px}legend,label.l{font-weight:600;display:block;margin-bottom:6px}
 .hint{color:var(--mute);font-size:13.5px;margin:2px 0 8px}
+#pilotsw{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--ok);border-radius:16px;padding:18px 20px;margin-bottom:40px}
+#pilotsw .badge{display:inline-flex;gap:8px;align-items:center;font:700 13px Inter;color:var(--ok);background:light-dark(#e3f5f2,#123a35);padding:4px 12px;border-radius:999px;margin-bottom:8px}
+#pilotsw .badge i{width:9px;height:9px;border-radius:50%;background:var(--ok)}
+#pilotsw .kpi.hi b{color:var(--ok)}#pilotsw .kpi.warn b{color:var(--red)}
+#pilotsw .pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px 40px;margin-top:12px}
+#pilotsw .prow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;margin:8px 0;font-size:14px}
+#pilotsw .prow .t{grid-column:1/-1;height:10px;border-radius:6px;background:var(--line);overflow:hidden}#pilotsw .prow .t i{display:block;height:100%;background:var(--ok);border-radius:6px}
+#pilotsw .prow .t.todo i{background:#9b94ad}
+#pilotsw .steps{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px;padding:0;list-style:none}#pilotsw .steps li{font-size:13px;padding:6px 10px;border-radius:8px;border:1px solid var(--line)}
+#pilotsw .steps li.done{background:light-dark(#e3f5f2,#123a35);border-color:transparent;font-weight:600}#pilotsw .steps li.now{border:2px solid var(--ok);font-weight:600}
 input[type=text],input[type=date],select,textarea{width:100%;font:16px Inter,sans-serif;padding:11px 12px;min-height:46px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
 textarea{min-height:84px}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
@@ -250,6 +260,8 @@ footer{color:var(--mute);font-size:13px}
 </ul></div>
 </div>
 </div>
+<!-- Pilot Sarawak (Digital Nudge SRWK): rendered from pilot.js (counts only; live with access code). -->
+<section id="pilotsw" aria-labelledby="ptitle-sw"></section>
 <!-- Pilot SMK Setapak: static aggregate snapshot (no IDs, names or phones). Source: MyHeartRisk-Digital-Nudge docs/pilot/SMKS -->
 <div id="smks" style="margin-bottom:40px">
 <h2>Pilot SMK Setapak <span class="tag">Kemas kini 21 Dis 2026, 4 ptg</span></h2>
@@ -413,6 +425,26 @@ $('#reload').addEventListener('click',load);
 setInterval(()=>{if(!document.hidden&&location.hash==='#analisis')load()},60000);
 load();
 render();
+}
+</script>
+<script src="pilot.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function renderPilot(P){const S=MHR_PILOT.summary(P);const STEPS=['Templat & jadual siap','Senarai peserta & amaran klinikal',`D0 keputusan dihantar (${S.pct}%)`,'Susulan D7–D30','D90 + SUS','Laporan pilot'];
+ const src=P.live?`Data langsung dari Google Sheet Pemantauan Digital Nudge · dikemas kini ${esc(P.asOf)}`:`Snapshot ${esc(P.asOf)}${P.error?' (backend belum boleh membaca Sheet pilot)':' (masukkan kod akses untuk data langsung)'}`;
+ $('#pilotsw').innerHTML=`<span class="badge"><i></i>Pilot draf sedang berjalan dengan baik</span>
+ <h2 id="ptitle-sw">Pilot Digital Nudge · Saringan Sarawak (pilot draf)</h2>
+ <p class="hint">${src}. Data pilot berasingan daripada analisis RCT. <a href="pilot-slide.html">Buka slaid status pilot ›</a></p>
+ <ol class="steps">${STEPS.map((t,i)=>`<li class="${i<S.stage?'done':i===S.stage?'now':''}">${esc(t)}</li>`).join('')}</ol>
+ <div class="kpis" style="margin:14px 0 4px"><div class="kpi"><b>${S.n}</b><span>peserta pilot</span></div><div class="kpi hi"><b>${S.pct}%</b><span>terima keputusan D0 (${S.d0}/${S.n})</span></div>
+ <div class="kpi"><b>${S.ref}</b><span>surat rujukan dihantar</span></div><div class="kpi ${P.urgent?'warn':''}"><b>${P.urgent}</b><span>amaran segera (telefon dahulu)</span></div>
+ <div class="kpi ${P.d0Dated<S.n?'warn':''}"><b>${P.d0Dated}/${S.n}</b><span>tarikh D0 diisi (perlu untuk jadual susulan)</span></div>${S.outcome?`<div class="kpi"><b>${S.outcome.done}/${S.outcome.n}</b><span>sederhana + tinggi selesai tindakan 90 hari (${S.outcome.pct}%; ${S.outcome.verified} disahkan dokumen, ${S.outcome.d30Replied} balas D30)</span></div>`:''}</div>
+ <div class="pgrid">${P.cohorts.map(c=>`<div><h3>${esc(c.k)} · ${c.n} peserta</h3>${S.sub(c)?`<p class="hint">${esc(S.sub(c))}</p>`:''}${S.sites(c)?`<p class="hint">Tapak: ${esc(S.sites(c))}</p>`:''}${c.steps.map(([l,v])=>`<div class="prow"><span>${esc(l)}</span><b>${v}/${c.n}</b><div class="t ${v?'':'todo'}"><i style="width:${(100*v/Math.max(c.n,1)).toFixed(1)}%"></i></div></div>`).join('')}</div>`).join('')}</div>`}
+const loadPilot=async()=>renderPilot(await MHR_PILOT.load());
+renderPilot(MHR_PILOT.SNAPSHOT);loadPilot();
+document.getElementById('keysave')?.addEventListener('click',()=>setTimeout(loadPilot,50));
 }
 </script>
 </body>
