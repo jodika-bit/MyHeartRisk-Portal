@@ -85,7 +85,7 @@ fieldset{border:0;padding:0;margin:0 0 22px}legend,label.l{font-weight:600;displ
 .pp.f{background:#c8102e}.pp.m{background:#2e1a6e}.pp.dim{opacity:.18;transform:scale(.85)}
 .hist{display:flex;align-items:flex-end;gap:8px;height:200px;margin:10px 0 6px}
 .hc{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;gap:4px}
-.hv{font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}.hl{font-size:12px;color:var(--mute);white-space:nowrap}
+.hv{font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;text-align:center;line-height:1.2}.hv small{display:block;font-weight:500;color:var(--mute);font-size:11px}.hl{font-size:12px;color:var(--mute);white-space:nowrap}
 .hb{flex:1;width:100%;display:flex;align-items:flex-end;background:color-mix(in srgb,var(--line) 50%,transparent);border-radius:8px 8px 4px 4px;overflow:hidden}
 .hb i{display:block;width:100%;background:linear-gradient(180deg,#5b3fb5,#2e1a6e);border-radius:8px 8px 0 0;transition:height .5s ease}.hb i.r{background:linear-gradient(180deg,#e0a326,#c8102e)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{min-height:34px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 13px Inter,sans-serif}
@@ -96,8 +96,8 @@ fieldset{border:0;padding:0;margin:0 0 22px}legend,label.l{font-weight:600;displ
 .ring.big>span{width:132px;height:132px;border-radius:50%;background:var(--card);display:grid;place-content:center;text-align:center;padding:6px}
 .ring.big b{font:800 26px "Plus Jakarta Sans"}.ring.big small{font-size:12px;color:var(--mute);line-height:1.25}
 .sr.sx .sn{display:flex;align-items:center;gap:6px}.sr.sx .dot{margin:0;flex:none}
-#sosio .sr{grid-template-columns:minmax(120px,210px) 1fr 70px}
-@media(max-width:600px){#sosio .sr{grid-template-columns:120px 1fr 54px;font-size:13px}}
+#sosio .sr{grid-template-columns:minmax(120px,210px) 1fr 112px}
+@media(max-width:600px){#sosio .sr{grid-template-columns:110px 1fr 92px;font-size:13px}}
 #kebangsaan{--c-lo:#0f766e;--c-mo:#e0a326;--c-hi:#c8102e}
 .ig{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin:14px 0 6px}
 .igc{position:relative;border-radius:16px;padding:18px 18px 16px;color:#fff;display:flex;flex-direction:column;gap:2px;overflow:hidden}
@@ -119,13 +119,13 @@ fieldset{border:0;padding:0;margin:0 0 22px}legend,label.l{font-weight:600;displ
 .seg button[aria-pressed=true]{background:var(--band);color:#fff}
 .lg{margin:8px 0 6px}
 .stc{display:flex;flex-direction:column;gap:3px}
-.sr{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(92px,150px) 1fr 64px;gap:10px;align-items:center;padding:6px 8px;border-radius:9px;cursor:pointer;font-size:14px}
+.sr{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(92px,150px) 1fr 104px;gap:10px;align-items:center;padding:6px 8px;border-radius:9px;cursor:pointer;font-size:14px}
 .sr:hover{background:var(--blush)}.sr.on{background:var(--blush);box-shadow:inset 3px 0 0 var(--band);font-weight:700}.sr:focus-visible{outline:3px solid var(--focus)}
 .sb{height:18px;background:color-mix(in srgb,var(--line) 60%,transparent);border-radius:6px;overflow:hidden}
 .sf{display:flex;height:100%;border-radius:6px;overflow:hidden;min-width:3px}.sf i{display:block;height:100%}
 .sf .lo{background:var(--c-lo)}.sf .mo{background:var(--c-mo)}.sf .hi{background:var(--c-hi)}.sf .ce{background:#14a394}.sf .mh{background:linear-gradient(90deg,var(--c-mo),var(--c-hi))}
-.sv{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
-@media(max-width:600px){.sr{grid-template-columns:96px 1fr 50px;gap:8px;padding:6px 4px;font-size:13px}.stl{padding:14px 12px}.seg button{padding:6px 8px;font-size:12px}}
+.sv{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}.sv small{font-weight:500;color:var(--mute);font-size:12px}
+@media(max-width:600px){.sr{grid-template-columns:92px 1fr 88px;gap:8px;padding:6px 4px;font-size:13px}.stl{padding:14px 12px}.seg button{padding:6px 8px;font-size:12px}}
 @media(prefers-reduced-motion:no-preference){.sf{animation:grow .6s ease-out both}@keyframes grow{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}}
 .std{position:sticky;top:72px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
 .std h3{margin:0 0 10px;font-size:22px}.eyb{margin:0;color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
@@ -324,13 +324,13 @@ footer{color:var(--mute);font-size:13px}
 {
 const ST=[{"s": "Sarawak", "n": 811, "c": 70, "p": 796, "lo": 542, "mo": 154, "hi": 115, "top": ["Saringan Kesihatan Jantung Rumah Panjang Zon 7 - Rumah Danau", "Salim", "Kampung Gedong"]}, {"s": "Selangor", "n": 339, "c": 32, "p": 328, "lo": 260, "mo": 56, "hi": 23, "top": ["Saringan Kesihatan SMK Setapak", "Pekan Kuala Kubu Baru", "Felda Sungai Tengi"]}, {"s": "Johor", "n": 265, "c": 31, "p": 254, "lo": 208, "mo": 30, "hi": 27, "top": ["Rumah Pangsa Taman Cendana", "Taman Desa Rakyat Perdana", "Ayer Hitam"]}, {"s": "Pahang", "n": 211, "c": 19, "p": 210, "lo": 150, "mo": 43, "hi": 18, "top": ["Felda Jengka 16", "Kampung Bukit Rang Pulau Tawar", "Felda Sungai Retang"]}, {"s": "Sabah", "n": 162, "c": 26, "p": 160, "lo": 127, "mo": 22, "hi": 13, "top": ["PPR Taman Mesra", "Kota Kinabatangan", "Kampung Pelangi (Taman Eng Ann)"]}, {"s": "Perak", "n": 87, "c": 23, "p": 84, "lo": 49, "mo": 15, "hi": 23, "top": ["Felda Gunung Besout 5", "Pekan Chenderiang", "Felda Gunung Besout 2"]}, {"s": "Melaka", "n": 86, "c": 15, "p": 86, "lo": 62, "mo": 14, "hi": 10, "top": ["Taman Paya Dalam", "Taman Seri Lubuk Redan", "Kampung Pegoh"]}, {"s": "W.P. (KL/Putrajaya/Labuan)", "n": 71, "c": 8, "p": 65, "lo": 62, "mo": 5, "hi": 4, "top": ["PPR Hiliran Ampang", "Presint 9 Fasa 3", "Presint 9 Fasa 10"]}, {"s": "Negeri Sembilan", "n": 63, "c": 13, "p": 63, "lo": 46, "mo": 11, "hi": 6, "top": ["Chuah", "Kg Tenai", "Pekan Lukut"]}, {"s": "Pulau Pinang", "n": 48, "c": 5, "p": 46, "lo": 36, "mo": 9, "hi": 3, "top": ["Seri Delima", "Bayan Lepas", "Batu Lancang"]}, {"s": "Kedah", "n": 43, "c": 12, "p": 41, "lo": 23, "mo": 10, "hi": 10, "top": ["Bukit Selambau", "Pekan Kampung Lalang", "Taman Pekan Baru"]}, {"s": "Terengganu", "n": 12, "c": 6, "p": 12, "lo": 8, "mo": 3, "hi": 1, "top": ["Kg Petai Bubus", "Kg. Sentul Patah", "Kampung Che Lijah"]}, {"s": "Perlis", "n": 11, "c": 3, "p": 11, "lo": 10, "mo": 1, "hi": 0, "top": ["Felda Rimba Mas", "Felda Chuping", "Beseri"]}, {"s": "Kelantan", "n": 4, "c": 3, "p": 4, "lo": 3, "mo": 1, "hi": 0, "top": ["Kampung Pantai Sabak", "Kampung Meranti", "Bandar Baru Bukit Bunga"]}];
 const fmt=n=>n.toLocaleString('en-US'), esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const TOT=ST.reduce((a,b)=>a+b.n,0); let mode='n', sel=ST[0].s;
+const TOT=ST.reduce((a,b)=>a+b.n,0), CT=ST.reduce((a,b)=>a+b.c,0); let mode='n', sel=ST[0].s;
 const val=d=>mode==='n'?d.n:mode==='c'?d.c:100*(d.mo+d.hi)/d.n;
 function draw(){
  const rows=[...ST].sort((a,b)=>val(b)-val(a)); const mx=Math.max(...rows.map(val));
  document.getElementById('stchart').innerHTML=rows.map(d=>{const w=100*val(d)/mx;
   const inner=mode==='n'?`<i class="lo" style="flex:${d.lo}"></i><i class="mo" style="flex:${d.mo}"></i><i class="hi" style="flex:${d.hi}"></i>`:mode==='c'?`<i class="ce" style="flex:1"></i>`:`<i class="mh" style="flex:1"></i>`;
-  const lab=mode==='n'?fmt(d.n):mode==='c'?d.c:val(d).toFixed(1)+'%'+(d.n<20?'*':'');
+  const lab=mode==='n'?fmt(d.n)+' <small>'+(100*d.n/TOT).toFixed(1)+'%</small>':mode==='c'?d.c+' <small>'+(100*d.c/CT).toFixed(1)+'%</small>':val(d).toFixed(1)+'%'+(d.n<20?'*':'');
   return `<button type="button" class="sr${d.s===sel?' on':''}" data-s="${esc(d.s)}" aria-pressed="${d.s===sel}"><span class="sn">${esc(d.s.replace(' (KL/Putrajaya/Labuan)',''))}</span><span class="sb"><span class="sf" style="width:${w.toFixed(1)}%">${inner}</span></span><span class="sv">${lab}</span></button>`}).join('');
  document.querySelector('#kebangsaan .lg').innerHTML=mode==='n'?'<span class="dot lo"></span>Rendah <span class="dot mo"></span>Sederhana <span class="dot hi"></span>Tinggi · Klik negeri untuk butiran.':mode==='c'?'Bilangan pusat NADI yang telah menyaring · Klik negeri untuk butiran.':'Peratus saringan berisiko sederhana + tinggi · * kurang 20 saringan, tafsir dengan berhati-hati.';
  detail()}
@@ -384,14 +384,14 @@ const pc=(a,b)=>b?(100*a/b):0;
 function pict(){const f=1469,m=744,t=f+m,nf=Math.round(20*f/t);let h='';for(let i=0;i<20;i++){const isf=i<nf;const dim=(g===1&&!isf)||(g===2&&isf);h+=`<span class="pp ${isf?'f':'m'}${dim?' dim':''}">${isf?'♀':'♂'}</span>`}
  $s('#pict').innerHTML=h;$s('#pict').setAttribute('aria-label','66% perempuan, 34% lelaki');
  const r=k==='r';$s('#pictt').innerHTML=r?`Sederhana + tinggi: <b>perempuan 20.6%</b> (303/1,469) · <b>lelaki 43.5%</b> (324/744)`:`Setiap ikon ≈ 5% saringan. <b>${fmt(f)}</b> perempuan · <b>${fmt(m)}</b> lelaki.`}
-function hist(){const rows=V.age;const val=r=>k==='n'?r[1][g]:pc(r[2][g],r[1][g]);const mx=k==='n'?Math.max(...rows.map(val)):100;
- $s('#hist').innerHTML=rows.map(r=>{const x=val(r);return `<div class="hc" title="${esc(r[0])}: ${k==='n'?fmt(x):x.toFixed(1)+'%'}"><span class="hv">${k==='n'?fmt(x):x.toFixed(0)+'%'}</span><span class="hb"><i class="${k==='r'?'r':''}" style="height:${(100*x/mx).toFixed(1)}%"></i></span><span class="hl">${esc(r[0])}</span></div>`}).join('');
+function hist(){const rows=V.age;const val=r=>k==='n'?r[1][g]:pc(r[2][g],r[1][g]);const mx=k==='n'?Math.max(...rows.map(val)):100;const HT=rows.reduce((a,r)=>a+r[1][g],0);
+ $s('#hist').innerHTML=rows.map(r=>{const x=val(r);return `<div class="hc" title="${esc(r[0])}: ${k==='n'?fmt(x):x.toFixed(1)+'%'}"><span class="hv">${k==='n'?fmt(x)+'<small>'+pc(x,HT).toFixed(1)+'%</small>':x.toFixed(0)+'%'}</span><span class="hb"><i class="${k==='r'?'r':''}" style="height:${(100*x/mx).toFixed(1)}%"></i></span><span class="hl">${esc(r[0])}</span></div>`}).join('');
  $s('#ageh').textContent=k==='n'?`Kumpulan umur (${GL[g]})`:`% sederhana + tinggi mengikut umur (${GL[g]})`;
  $s('#histt').textContent=k==='n'?'Bilangan saringan mengikut kumpulan umur.':'Risiko meningkat tajam selepas umur 50; hampir semua peserta 70+ berisiko sederhana atau tinggi.'}
 function ex(){const rows=V[v];const tot=rows.reduce((a,r)=>a+r[1][g],0);
  $s('#vchips').innerHTML=Object.entries(NAME).map(([key,n])=>`<button type="button" data-v="${key}" aria-pressed="${key===v}">${n}</button>`).join('');
  const val=r=>k==='n'?r[1][g]:pc(r[2][g],r[1][g]);const mx=Math.max(...rows.map(val),1);
- $s('#slist').innerHTML=rows.map((r,i)=>{const x=val(r);const on=r[0]===sel;return `<button type="button" class="sr sx${on?' on':''}" data-c="${esc(r[0])}"><span class="sn"><span class="dot" style="background:${PAL[i%PAL.length]}"></span>${esc(r[0])}</span><span class="sb"><span class="sf" style="width:${(100*x/mx).toFixed(1)}%"><i style="flex:1;background:${k==='r'?'linear-gradient(90deg,#e0a326,#c8102e)':PAL[i%PAL.length]}"></i></span></span><span class="sv">${k==='n'?fmt(x):x.toFixed(1)+'%'}${k==='r'&&r[1][g]<30?'*':''}</span></button>`}).join('');
+ $s('#slist').innerHTML=rows.map((r,i)=>{const x=val(r);const on=r[0]===sel;return `<button type="button" class="sr sx${on?' on':''}" data-c="${esc(r[0])}"><span class="sn"><span class="dot" style="background:${PAL[i%PAL.length]}"></span>${esc(r[0])}</span><span class="sb"><span class="sf" style="width:${(100*x/mx).toFixed(1)}%"><i style="flex:1;background:${k==='r'?'linear-gradient(90deg,#e0a326,#c8102e)':PAL[i%PAL.length]}"></i></span></span><span class="sv">${k==='n'?fmt(x)+' <small>'+pc(x,tot).toFixed(1)+'%</small>':x.toFixed(1)+'%'+(r[1][g]<30?'*':'')}</span></button>`}).join('');
  let acc=0;const seg=rows.map((r,i)=>{const a0=acc;acc+=r[1][g];return `${PAL[i%PAL.length]}${sel&&r[0]!==sel?'55':''} ${(360*a0/tot).toFixed(2)}deg ${(360*acc/tot).toFixed(2)}deg`});
  $s('#sdonut').style.background=`conic-gradient(${seg.join(',')})`;
  const s0=rows.find(r=>r[0]===sel);
