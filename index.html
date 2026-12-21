@@ -78,6 +78,30 @@ fieldset{border:0;padding:0;margin:0 0 22px}legend,label.l{font-weight:600;displ
 .ahead{display:flex;gap:14px;align-items:flex-start;margin-bottom:10px}.ahead h2{margin:0}
 .secno{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--band);color:#fff;font:800 18px "Plus Jakarta Sans"}
 .subh{margin:26px 0 6px}
+#smks.pilotcard2{background:var(--card);border:1px solid var(--line);border-left:6px solid #5b3fb5;border-radius:16px;padding:18px 20px;margin-top:8px}
+.badge2{display:inline-flex;font:700 13px Inter;color:#5b3fb5;background:light-dark(#efeafd,#241a44);padding:4px 12px;border-radius:999px}
+.ig.pig2{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:12px}
+.dchip{display:inline-block;font-size:11.5px;font-weight:700;color:var(--band);background:var(--blush);border-radius:6px;padding:1px 6px;margin-right:4px}
+.pg2{display:block;font-size:11.5px;color:var(--mute);margin-top:2px}
+.rtiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px;margin-top:10px}
+.rt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;border:1px solid var(--line)}
+.rt.pos{background:light-dark(#e8f6f3,#12302c);border-color:transparent}.rt.act{background:light-dark(#fdeef0,#2b1622);border-color:transparent}.rt.st{background:light-dark(#f1eefb,#1f1838);border-color:transparent}
+.ric{font-size:20px}.rt b{display:block;font:800 20px "Plus Jakarta Sans"}.rt b small{font:500 11.5px Inter;color:var(--mute);margin-left:4px}.rt span{font-size:13px}
+.flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+.fcol{display:flex;flex-direction:column;gap:8px}
+.fb{min-width:120px;border-radius:12px;padding:10px 14px;background:#2e1a6e;color:#fff;display:flex;flex-direction:column}
+.fb b{font:800 24px "Plus Jakarta Sans"}.fb span{font-size:13px}.fb small{font-size:12px;opacity:.85}
+.fb.ex{background:#94a3b8}.fb.ok{background:#0f766e}.fb.s1{background:#5b3fb5}.fb.s2{background:#7c5ce0}.fb.mi{background:#c8102e}
+.fa{font-size:24px;color:var(--mute)}
+@media(max-width:600px){.flow{flex-direction:column;align-items:stretch}.fa{transform:rotate(90deg);align-self:center}.fcol{flex-direction:row}.fcol .fb{flex:1;min-width:0}}
+.cg{margin:12px 0}.cgb{position:relative;height:14px;border-radius:7px;background:linear-gradient(90deg,#e3f5f2,#fdeef0);margin-top:6px}
+.sdb{position:absolute;top:2px;bottom:2px;background:rgba(46,26,110,.18);border-radius:6px}
+.thr{position:absolute;top:-4px;bottom:-4px;width:2px;background:#5f5874}
+.mu{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#0f766e;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3)}.mu.hi{background:#c8102e}
+.split{display:flex;border-radius:10px;overflow:hidden;margin:8px 0;font-size:12.5px;font-weight:600;color:#fff}.split span{padding:8px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:600px){.split span{white-space:normal;line-height:1.25}}
+.mtiles{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));margin-top:8px}.mtiles .ft{cursor:default}
+.sus{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:6px}.gauge{width:220px;color:var(--ink)}
 #pilotsw .ig.pig{margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.igc.c5{background:linear-gradient(135deg,#475569,#64748b)}.igc.c6{background:linear-gradient(135deg,#065f46,#10b981)}
 .pw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px}@media(max-width:860px){.pw{grid-template-columns:minmax(0,1fr)}}
 #pilotsw .rl{cursor:default}
@@ -503,104 +527,104 @@ all();
 <!-- Pilot Sarawak (Digital Nudge SRWK): rendered from pilot.js (counts only; live with access code). -->
 <section id="pilotsw" class="pilotcard" aria-labelledby="ptitle-sw"></section>
 <!-- Pilot SMK Setapak: static aggregate snapshot (no IDs, names or phones). Source: MyHeartRisk-Digital-Nudge docs/pilot/SMKS -->
-<div id="smks">
-<h3 class="subh">Pilot SMK Setapak <span class="tag">Kemas kini 21 Dis 2026, 4 ptg</span></h3>
+<div id="smks" class="pilotcard2">
+<span class="badge2">🏫 Pilot sekolah</span>
+<h3 class="subh" style="margin-top:6px">Pilot SMK Setapak <span class="tag">Kemas kini 21 Dis 2026, 4 ptg</span></h3>
 <p class="hint">Saringan 19 Nov 2026 · nudge WhatsApp bermula 2 Dis 2026. Angka agregat sahaja; tiada maklumat pengenalan peserta. Log operasi, bukan analisis keberkesanan (n kecil).</p>
-<div class="kpis">
-<div class="kpi"><b>56</b><span>peserta disaring</span></div>
-<div class="kpi"><b>47 · 6 · 3</b><span>rendah · sederhana · tinggi</span></div>
-<div class="kpi"><b>222</b><span>mesej WhatsApp dihantar</span></div>
-<div class="kpi"><b>99%</b><span>kadar penghantaran (222/224)</span></div>
-<div class="kpi"><b>6 / 9</b><span>sederhana + tinggi membalas</span></div>
-<div class="kpi"><b>1</b><span>hadir klinik (disahkan surat rujukan)</span></div>
+<div class="ig pig2">
+<div class="igc c1"><span class="igi" aria-hidden="true">👥</span><b>56</b><span>peserta disaring</span><small>47 rendah · 6 sederhana · 3 tinggi</small></div>
+<div class="igc c2"><span class="igi" aria-hidden="true">📲</span><b>99%</b><span>kadar penghantaran</span><div class="pg"><i style="width:99.1%"></i></div><small>222 / 224 mesej WhatsApp dihantar</small></div>
+<div class="igc c3"><span class="igi" aria-hidden="true">❤️</span><b>9</b><span>sederhana + tinggi · 16.1%</span><div class="pg"><i style="width:16.1%"></i></div><small>9 / 56 peserta · menunggu rawak (MyHeart Admin)</small></div>
+<div class="igc c4"><span class="igi" aria-hidden="true">💬</span><b>6/9</b><span>sederhana + tinggi membalas · 67%</span><div class="pg"><i style="width:66.7%"></i></div><small>2 perlukan bantuan → susulan telefon</small></div>
+<div class="igc c6"><span class="igi" aria-hidden="true">🏥</span><b>1</b><span>hadir klinik · 11% (1/9)</span><div class="pg"><i style="width:11.1%"></i></div><small>Disahkan dengan surat rujukan</small></div>
+<div class="igc c5"><span class="igi" aria-hidden="true">👍</span><b>4</b><span>peserta rendah memberi reaksi · 9%</span><div class="pg"><i style="width:8.5%"></i></div><small>4 / 47 terima cabaran gaya hidup</small></div>
 </div>
-<div class="grid2">
-<div><h3>Jadual penghantaran</h3><div class="scroll"><table class="stack"><thead><tr><th>Tarikh</th><th>Langkah</th><th>Kumpulan</th><th>Dihantar</th></tr></thead><tbody>
-<tr><td>2 &amp; 7 Dis</td><td>D0 pautan keputusan + mesej risiko</td><td>Semua</td><td>55 / 56</td></tr>
-<tr><td>2 &amp; 17 Dis</td><td>D0 surat rujukan (PDF)</td><td>Tinggi</td><td>3</td></tr>
-<tr><td>17–21 Dis</td><td>Tip berjalan (W1)</td><td>Rendah</td><td>46</td></tr>
-<tr><td>17 Dis</td><td>Nudge peribadi 1 (D3)</td><td>Sederhana + Tinggi</td><td>8</td></tr>
-<tr><td>18 Dis</td><td>Peringatan (D5)</td><td>Sederhana + Tinggi</td><td>6</td></tr>
-<tr><td>21 Dis</td><td>Cabaran minuman manis (W2)</td><td>Rendah</td><td>46</td></tr>
-<tr><td>21 Dis</td><td>Soalan maklum balas (D7)</td><td>Sederhana + Tinggi</td><td>6</td></tr>
-<tr><td>21 Dis</td><td>Susulan + cabaran minuman</td><td>Sederhana + Tinggi</td><td>9</td></tr>
-<tr><td>21 Dis</td><td>Balasan individu kepada jawapan peserta</td><td>Sederhana + Tinggi</td><td>5</td></tr>
-<tr><td>22 Dis</td><td>Nudge peribadi 2 (D14)</td><td>Sederhana + Tinggi</td><td>dijadualkan</td></tr>
-</tbody></table></div></div>
-<div><h3>Respons &amp; isu terbuka</h3><div class="scroll"><table class="stack"><thead><tr><th>Perkara</th><th>Bil.</th></tr></thead><tbody>
-<tr><td>Hadir klinik selepas surat rujukan (jawapan "2")</td><td>1</td></tr>
-<tr><td>Nudge membantu (jawapan "1")</td><td>1</td></tr>
-<tr><td>Perlukan bantuan (jawapan "3") – susulan telefon</td><td>2</td></tr>
-<tr><td>Sudah rancang pemeriksaan (jawapan "2")</td><td>1</td></tr>
-<tr><td>Belum buat pemeriksaan</td><td>1</td></tr>
-<tr><td>Rendah: terima cabaran / reaksi 👍</td><td>4</td></tr>
-<tr><td>Tidak dapat buka pautan keputusan (PDF dihantar terus)</td><td>1</td></tr>
-<tr><td>Nombor telefon perlu disemak melalui sekolah</td><td>2</td></tr>
-<tr><td>Sederhana + tinggi menunggu rawak (MyHeart Admin)</td><td>9</td></tr>
-</tbody></table></div></div>
+<div class="pw">
+<div class="card"><h3>Taburan risiko</h3>
+<div class="rd"><div class="ring big" style="background:conic-gradient(#0f766e 0 302.1deg,#e0a326 0 340.7deg,#c8102e 0 360deg)"><span><b>56</b><small>peserta</small></span></div>
+<div class="rleg"><div class="rl"><span class="dot" style="background:#0f766e"></span><span>Rendah</span><b>47</b><small>83.9%</small></div><div class="rl"><span class="dot" style="background:#e0a326"></span><span>Sederhana</span><b>6</b><small>10.7%</small></div><div class="rl"><span class="dot" style="background:#c8102e"></span><span>Tinggi</span><b>3</b><small>5.4%</small></div></div></div>
+<div class="sth" style="margin-top:14px"><h3>Respons &amp; isu terbuka</h3><div class="seg" role="group" aria-label="Jenis respons" id="smkrt"><button type="button" data-t="all" aria-pressed="true">Semua</button><button type="button" data-t="pos" aria-pressed="false">Positif</button><button type="button" data-t="act" aria-pressed="false">Perlu tindakan</button></div></div>
+<div id="smkr" class="rtiles"></div>
 </div>
-<p class="hint" style="margin-top:14px">Maksimum satu mesej berjadual sehari bagi setiap peserta. Dashboard saringan kebangsaan: <a href="https://jodika-bit.github.io/MyHeartRisk_Dashboard/">MyHeartRisk Dashboard ↗</a></p>
+<div class="card"><div class="sth"><h3>Jadual penghantaran</h3><div class="seg" role="group" aria-label="Kumpulan" id="smkgf"><button type="button" data-g="all" aria-pressed="true">Semua</button><button type="button" data-g="Rendah" aria-pressed="false">Rendah</button><button type="button" data-g="SedT" aria-pressed="false">Sederhana + Tinggi</button></div></div>
+<ol class="ptl" id="smks-tl"></ol>
+<p class="hint">Maksimum satu mesej berjadual sehari bagi setiap peserta. % = dihantar / saiz kumpulan.</p>
+</div>
+</div>
+<p class="hint" style="margin-top:12px">Dashboard saringan kebangsaan: <a href="https://jodika-bit.github.io/MyHeartRisk_Dashboard/">MyHeartRisk Dashboard ↗</a></p>
+<script>
+{
+const N={Semua:56,Rendah:47,Tinggi:3,'Sederhana + Tinggi':9};
+const SCH=[['2 & 7 Dis','D0 pautan keputusan + mesej risiko','Semua',55],['2 & 17 Dis','D0 surat rujukan (PDF)','Tinggi',3],['17–21 Dis','Tip berjalan (W1)','Rendah',46],['17 Dis','Nudge peribadi 1 (D3)','Sederhana + Tinggi',8],['18 Dis','Peringatan (D5)','Sederhana + Tinggi',6],['21 Dis','Cabaran minuman manis (W2)','Rendah',46],['21 Dis','Soalan maklum balas (D7)','Sederhana + Tinggi',6],['21 Dis','Susulan + cabaran minuman','Sederhana + Tinggi',9],['21 Dis','Balasan individu kepada jawapan peserta','Sederhana + Tinggi',5],['22 Dis','Nudge peribadi 2 (D14)','Sederhana + Tinggi',null]];
+const RES=[['pos','🏥','Hadir klinik selepas surat rujukan',1,'Sederhana + Tinggi'],['pos','👍','Nudge membantu',1,'Sederhana + Tinggi'],['pos','🗓️','Sudah rancang pemeriksaan',1,'Sederhana + Tinggi'],['pos','🏃','Rendah: terima cabaran / reaksi',4,'Rendah'],['act','📞','Perlukan bantuan – susulan telefon',2,'Sederhana + Tinggi'],['act','⏳','Belum buat pemeriksaan',1,'Sederhana + Tinggi'],['act','🔗','Tidak dapat buka pautan (PDF dihantar terus)',1,'Semua'],['act','☎️','Nombor telefon perlu disemak melalui sekolah',2,'Semua'],['st','🎲','Sederhana + tinggi menunggu rawak',9,'Sederhana + Tinggi']];
+let gf='all',rt='all';const pc=(a,b)=>b?(100*a/b):0;
+function tl(){document.getElementById('smks-tl').innerHTML=SCH.filter(r=>gf==='all'||(gf==='SedT'?/Sederhana|Tinggi/.test(r[2]):r[2]===gf)).map(([d,l,g,v])=>{const n=N[g];const p=v==null?0:pc(v,n);const cls=v==null?'todo':p>=90?'ok':'mid';
+ return `<li class="pt ${cls}"><span class="pd">${v==null?'':cls==='ok'?'✓':'…'}</span><div class="pb"><div class="ph"><span><span class="dchip">${d}</span> ${l}</span><b>${v==null?'dijadualkan':`${v}/${n} <small>${p.toFixed(0)}%</small>`}</b></div><div class="t"><i style="width:${p.toFixed(1)}%"></i></div><span class="pg2">${g}</span></div></li>`}).join('')}
+function rs(){document.getElementById('smkr').innerHTML=RES.filter(r=>rt==='all'||r[0]===rt).map(([t,ic,l,v,g])=>{const p=pc(v,N[g]);return `<div class="rt ${t}"><span class="ric">${ic}</span><div><b>${v} <small>${p.toFixed(0)}% daripada ${N[g]} (${g.toLowerCase()})</small></b><span>${l}</span></div></div>`}).join('')}
+document.querySelectorAll('#smkgf button').forEach(b=>b.addEventListener('click',()=>{gf=b.dataset.g;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));tl()}));
+document.querySelectorAll('#smkrt button').forEach(b=>b.addEventListener('click',()=>{rt=b.dataset.t;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));rs()}));
+tl();rs();
+}
+</script>
 </div>
 </div>
 <div class="asec" id="a5"><div class="ahead"><span class="secno">5</span><div><h2>Rujukan: kajian rintis Perak</h2><p class="hint">Saringan kesihatan digital komuniti di Bagan Datuk &amp; Bota Kiri, Perak, Nov 2025. <span class="tag">Data rujukan</span></p></div></div>
-<div class="kpis">
-<div class="kpi"><b>94</b><span>disaring</span></div>
-<div class="kpi"><b>88</b><span>dianalisis (93.6% rekod boleh guna)</span></div>
-<div class="kpi"><b>54.2</b><span>umur purata (±13.1 tahun)</span></div>
-<div class="kpi"><b>63.6%</b><span>sampel luar bandar (56/88)</span></div>
-<div class="kpi"><b>37.8%</b><span>FRS sederhana / tinggi (31/82)</span></div>
-<div class="kpi"><b>90.4</b><span>skor kebolehgunaan SUS (cemerlang)</span></div>
+<div id="perak">
+<div class="ig pig2">
+<div class="igc c1"><span class="igi" aria-hidden="true">👥</span><b>94</b><span>disaring</span><small>Bagan Datuk &amp; Bota Kiri · Nov 2025</small></div>
+<div class="igc c2"><span class="igi" aria-hidden="true">✅</span><b>88</b><span>dianalisis · 93.6% boleh guna</span><div class="pg"><i style="width:93.6%"></i></div><small>6 dikecualikan (6.4%)</small></div>
+<div class="igc c5"><span class="igi" aria-hidden="true">🎂</span><b>54.2</b><span>umur purata (±13.1 tahun)</span><small>Lebih tua daripada saringan NADI (44.2)</small></div>
+<div class="igc c6"><span class="igi" aria-hidden="true">🌾</span><b>63.6%</b><span>sampel luar bandar</span><div class="pg"><i style="width:63.6%"></i></div><small>56 / 88 peserta</small></div>
+<div class="igc c3"><span class="igi" aria-hidden="true">❤️</span><b>37.8%</b><span>FRS sederhana / tinggi</span><div class="pg"><i style="width:37.8%"></i></div><small>31 / 82 · tinggi 20.7% (17/82)</small></div>
+<div class="igc c4"><span class="igi" aria-hidden="true">⭐</span><b>90.4</b><span>skor SUS · cemerlang</span><div class="pg"><i style="width:90.4%"></i></div><small>88.2% melebihi ambang boleh diterima</small></div>
 </div>
-<div class="cards">
 <div class="card"><h3>Aliran kajian</h3>
-<div class="sbar"><span>Disaring</span><div class="t"><i style="width:100%"></i></div><span class="v">94</span></div>
-<div class="sbar"><span>Dikecualikan</span><div class="t"><i style="width:6.4%;background:#d97706"></i></div><span class="v">6</span></div>
-<div class="sbar"><span>Dianalisis</span><div class="t"><i style="width:93.6%;background:#0f766e"></i></div><span class="v">88</span></div>
-<p class="hint">Bagan Datuk 35 · Bota Kiri 53.</p>
+<div class="flow">
+<div class="fb"><b>94</b><span>disaring</span><small>100%</small></div><span class="fa">→</span>
+<div class="fcol"><div class="fb ex"><b>6</b><span>dikecualikan</span><small>6.4%</small></div><div class="fb ok"><b>88</b><span>dianalisis</span><small>93.6%</small></div></div><span class="fa">→</span>
+<div class="fcol"><div class="fb ok"><b>82</b><span>dinilai FRS</span><small>93.2% daripada 88</small></div><div class="fb mi"><b>6</b><span>pernah MI (ACS)</span><small>6.8% daripada 88</small></div></div>
 </div>
-<div class="card"><h3>Profil klinikal</h3>
-<div class="kv"><span>BMI</span><b>25.9 ± 4.4 kg/m²</b></div>
-<div class="kv"><span>Sistolik</span><b>132.0 ± 18.6 mmHg</b></div>
-<div class="kv"><span>Glukosa puasa</span><b>6.2 ± 1.9 mmol/L</b></div>
-<div class="kv"><span>Kolesterol</span><b>5.3 ± 1.2 mmol/L</b></div>
-<p class="hint">Min ± sisihan piawai, n = 88.</p>
+<h3 style="margin-top:14px;font-size:15px">Tapak (n = 88)</h3>
+<div class="split"><span style="flex:35;background:#5b3fb5">Bagan Datuk 35 · 39.8%</span><span style="flex:53;background:#7c5ce0">Bota Kiri 53 · 60.2%</span></div>
 </div>
-<div class="card"><h3>Taburan risiko FRS</h3>
-<div class="sbar"><span>Rendah</span><div class="t"><i style="width:62.2%;background:#0f766e"></i></div><span class="v">51 <small>(62.2%)</small></span></div>
-<div class="sbar"><span>Sederhana</span><div class="t"><i style="width:17.1%;background:#d97706"></i></div><span class="v">14 <small>(17.1%)</small></span></div>
-<div class="sbar"><span>Tinggi</span><div class="t"><i style="width:20.7%;background:#c8102e"></i></div><span class="v">17 <small>(20.7%)</small></span></div>
-<p class="hint">n = 82 tanpa MI terdahulu. FRS tinggi 20.7% (17/82).</p></div>
-<div class="card"><h3>Subkumpulan ACS</h3>
-<p class="hint" style="margin-top:0">Pernah serangan jantung: <b>6 / 88 (6.8%)</b>, dinilai dengan model ACS.</p>
-<div class="sbar"><span>ACS rendah</span><div class="t"><i style="width:83.3%;background:#0f766e"></i></div><span class="v">5 <small>(83.3%)</small></span></div>
-<div class="sbar"><span>ACS sederhana</span><div class="t"><i style="width:16.7%;background:#d97706"></i></div><span class="v">1 <small>(16.7%)</small></span></div>
+<div class="pw" style="margin-top:16px">
+<div class="card"><div class="sth"><h3>Risiko kardiovaskular</h3><div class="seg" role="group" aria-label="Model risiko" id="pkm"><button type="button" data-m="frs" aria-pressed="true">FRS (n = 82)</button><button type="button" data-m="acs" aria-pressed="false">ACS (n = 6)</button></div></div>
+<div class="rd"><div class="ring big" id="pkd"><span><b id="pkv"></b><small id="pkl"></small></span></div><div class="rleg" id="pkleg"></div></div>
+<p class="hint" id="pkh"></p></div>
+<div class="card"><h3>Profil klinikal (min ± SD, n = 88)</h3><div id="pkc"></div><p class="hint">Garis menegak = ambang rujukan. Jalur = ±1 SD.</p></div>
 </div>
-<div class="card"><h3>Profil peserta (n = 88)</h3>
-<div class="sbar"><span>Lelaki</span><div class="t"><i style="width:48.9%"></i></div><span class="v">43 <small>(48.9%)</small></span></div>
-<div class="sbar"><span>Perempuan</span><div class="t"><i style="width:51.1%"></i></div><span class="v">45 <small>(51.1%)</small></span></div>
-<div class="sbar"><span>Luar bandar</span><div class="t"><i style="width:63.6%"></i></div><span class="v">56 <small>(63.6%)</small></span></div>
-<div class="sbar"><span>Bandar</span><div class="t"><i style="width:36.4%"></i></div><span class="v">32 <small>(36.4%)</small></span></div>
+<div class="pw" style="margin-top:16px">
+<div class="card"><h3>Profil peserta &amp; merokok</h3>
+<div class="split"><span style="flex:43;background:#2e1a6e">♂ 43 · 48.9%</span><span style="flex:45;background:#e0506a">♀ 45 · 51.1%</span></div>
+<div class="split"><span style="flex:56;background:#0f766e">Luar bandar 56 · 63.6%</span><span style="flex:32;background:#5b3fb5">Bandar 32 · 36.4%</span></div>
+<div class="rd" style="margin-top:12px"><div class="ring big" style="width:170px;height:170px;background:conic-gradient(#0f766e 0 298.6deg,#c8102e 0 343.6deg,#e0a326 0 360deg)"><span style="width:112px;height:112px"><b>12.5%</b><small>perokok semasa</small></span></div>
+<div class="rleg"><div class="rl"><span class="dot" style="background:#0f766e"></span><span>Tidak pernah</span><b>73</b><small>83.0%</small></div><div class="rl"><span class="dot" style="background:#c8102e"></span><span>Perokok semasa</span><b>11</b><small>12.5%</small></div><div class="rl"><span class="dot" style="background:#e0a326"></span><span>Bekas perokok</span><b>4</b><small>4.5%</small></div></div></div>
 </div>
-<div class="card"><h3>Profil ubat</h3>
-<div class="sbar"><span>Rawatan tekanan darah</span><div class="t"><i style="width:26.1%"></i></div><span class="v">23 <small>(26.1%)</small></span></div>
-<div class="sbar"><span>Statin</span><div class="t"><i style="width:27.3%"></i></div><span class="v">24 <small>(27.3%)</small></span></div>
-<div class="sbar"><span>Ubat hipoglisemik oral</span><div class="t"><i style="width:10.2%"></i></div><span class="v">9 <small>(10.2%)</small></span></div>
-<div class="sbar"><span>Beta-blocker</span><div class="t"><i style="width:5.7%"></i></div><span class="v">5 <small>(5.7%)</small></span></div>
-<div class="sbar"><span>ACE inhibitor</span><div class="t"><i style="width:4.5%"></i></div><span class="v">4 <small>(4.5%)</small></span></div>
-<div class="sbar"><span>Calcium channel blocker</span><div class="t"><i style="width:2.3%"></i></div><span class="v">2 <small>(2.3%)</small></span></div>
-<p class="hint">Data ubat untuk semakan klinikal, bukan arahan rawatan.</p></div>
-<div class="card"><h3>Status merokok</h3>
-<div class="sbar"><span>Tidak pernah</span><div class="t"><i style="width:83.0%"></i></div><span class="v">73 <small>(83.0%)</small></span></div>
-<div class="sbar"><span>Perokok semasa</span><div class="t"><i style="width:12.5%"></i></div><span class="v">11 <small>(12.5%)</small></span></div>
-<div class="sbar"><span>Bekas perokok</span><div class="t"><i style="width:4.5%"></i></div><span class="v">4 <small>(4.5%)</small></span></div>
-</div>
-<div class="card"><h3>Kebolehgunaan (SUS)</h3>
-<div class="sbar"><span>Skor SUS min</span><div class="t"><i style="width:90.4%;background:#0f766e"></i></div><span class="v">90.39</span></div>
-<div class="sbar"><span>Melebihi ambang boleh diterima</span><div class="t"><i style="width:88.2%;background:#0f766e"></i></div><span class="v">88.2%</span></div>
-<div class="sbar"><span>Skor cemerlang</span><div class="t"><i style="width:62.5%;background:#0f766e"></i></div><span class="v">55 <small>(62.5%)</small></span></div>
+<div class="card"><h3>Profil ubat &amp; kebolehgunaan</h3>
+<div class="ftiles mtiles" id="pkmed"></div>
+<div class="sus"><div class="gauge"><svg viewBox="0 0 200 110" aria-label="Skor SUS 90.39 daripada 100"><path d="M10 100 A90 90 0 0 1 190 100" fill="none" stroke="#efe9f3" stroke-width="18" stroke-linecap="round"/><path d="M10 100 A90 90 0 0 1 190 100" fill="none" stroke="url(#sg)" stroke-width="18" stroke-linecap="round" stroke-dasharray="282.7" stroke-dashoffset="27.1"/><defs><linearGradient id="sg"><stop offset="0" stop-color="#e0a326"/><stop offset="1" stop-color="#0f766e"/></linearGradient></defs><line x1="142.9" y1="32.5" x2="153.6" y2="15.6" stroke="#5f5874" stroke-width="3"/><text x="100" y="86" text-anchor="middle" font-size="28" font-weight="800" fill="currentColor">90.39</text><text x="100" y="104" text-anchor="middle" font-size="10" fill="#5f5874">SUS min · cemerlang</text></svg></div>
+<div class="rleg"><div class="rl"><span>Melebihi ambang 68</span><b>88.2%</b></div><div class="rl"><span>Skor cemerlang</span><b>55</b><small>62.5%</small></div></div></div>
+<p class="hint">Penanda kelabu = ambang boleh diterima (68). Data ubat untuk semakan klinikal, bukan arahan rawatan.</p>
 </div>
 </div>
 <div class="band-note"><b>Keputusan:</b> MyHeartRisk boleh dilaksanakan dalam saringan komuniti luar bandar, menghasilkan 93.6% rekod boleh dianalisis, mengenal pasti 37.8% risiko FRS sederhana/tinggi dalam kalangan peserta tanpa MI terdahulu, dan mencapai kebolehgunaan cemerlang (SUS 90.39).</div>
+</div>
+<script>
+{
+const M={frs:{n:82,r:[['Rendah',51,'#0f766e'],['Sederhana',14,'#e0a326'],['Tinggi',17,'#c8102e']],h:'Framingham 10 tahun bagi 82 peserta tanpa MI terdahulu. Klik kategori.'},acs:{n:6,r:[['Rendah',5,'#0f766e'],['Sederhana',1,'#e0a326']],h:'Model ACS bagi 6 peserta pernah serangan jantung (6.8% daripada 88).'}};
+let m='frs',sel=null;const $p=q=>document.querySelector('#perak '+q);const pc=(a,b)=>100*a/b;
+function rk(){const o=M[m];let acc=0;$p('#pkd').style.background='conic-gradient('+o.r.map(([l,v,c],i)=>{const a0=acc;acc+=v;return `${c}${sel!==null&&sel!==i?'44':''} ${(360*a0/o.n).toFixed(1)}deg ${(360*acc/o.n).toFixed(1)}deg`}).join(',')+')';
+ if(sel===null){const mh=o.r.slice(1).reduce((a,x)=>a+x[1],0);$p('#pkv').textContent=pc(mh,o.n).toFixed(1)+'%';$p('#pkl').textContent=`sederhana + tinggi (${mh}/${o.n})`}else{const x=o.r[sel];$p('#pkv').textContent=x[1];$p('#pkl').textContent=`${x[0]} · ${pc(x[1],o.n).toFixed(1)}%`}
+ $p('#pkleg').innerHTML=o.r.map(([l,v,c],i)=>`<button type="button" class="rl${sel===i?' on':''}" data-i="${i}"><span class="dot" style="background:${c}"></span><span>${l}</span><b>${v}</b><small>${pc(v,o.n).toFixed(1)}%</small></button>`).join('');$p('#pkh').textContent=o.h}
+$p('#pkleg').addEventListener('click',e=>{const b=e.target.closest('.rl');if(!b)return;const i=+b.dataset.i;sel=sel===i?null:i;rk()});
+document.querySelectorAll('#pkm button').forEach(b=>b.addEventListener('click',()=>{m=b.dataset.m;sel=null;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));rk()}));
+const CL=[['BMI',25.9,4.4,'kg/m²',15,40,25,'≥25 berlebihan berat'],['Tekanan sistolik',132.0,18.6,'mmHg',90,190,140,'≥140 tinggi'],['Glukosa puasa',6.2,1.9,'mmol/L',3,12,6.1,'≥6.1 terjejas'],['Jumlah kolesterol',5.3,1.2,'mmol/L',2,9,5.2,'≥5.2 meningkat']];
+$p('#pkc').innerHTML=CL.map(([l,mu,sd,u,lo,hi,th,tl])=>{const P=v=>Math.max(0,Math.min(100,100*(v-lo)/(hi-lo)));return `<div class="cg"><div class="ph"><span>${l}</span><b>${mu.toFixed(1)} ± ${sd} <small>${u}</small></b></div><div class="cgb"><span class="sdb" style="left:${P(mu-sd)}%;width:${P(mu+sd)-P(mu-sd)}%"></span><span class="thr" style="left:${P(th)}%" title="${tl}"></span><span class="mu${mu>=th?' hi':''}" style="left:${P(mu)}%"></span></div><span class="pg2">${tl}${mu>=th?' · min melebihi ambang':' · min di bawah ambang'}</span></div>`}).join('');
+const MED=[['Statin',24],['Rawatan tekanan darah',23],['Ubat hipoglisemik oral',9],['Beta-blocker',5],['ACE inhibitor',4],['Calcium channel blocker',2]];
+$p('#pkmed').innerHTML=MED.map(([l,v])=>{const p=pc(v,88);return `<div class="ft"><span class="fr" style="background:conic-gradient(#5b3fb5 ${(3.6*p).toFixed(1)}deg,color-mix(in srgb,var(--line) 70%,transparent) 0)"><span>${p.toFixed(1)}%</span></span><span class="fl"><b>${v}</b>${l}</span></div>`}).join('');
+rk();
+}
+</script>
 </div>
 <div class="asec" id="a6"><div class="ahead"><span class="secno">6</span><div><h2>Analisis data susulan</h2><p class="hint">Data borang Hari 30 / Hari 90 / semakan klinik. Data langsung hanya untuk staf yang mempunyai kod akses pasukan.</p></div></div>
 <h3 id="atitle" class="subh">Analisis langsung</h3>
