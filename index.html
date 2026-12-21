@@ -78,6 +78,22 @@ fieldset{border:0;padding:0;margin:0 0 22px}legend,label.l{font-weight:600;displ
 .ahead{display:flex;gap:14px;align-items:flex-start;margin-bottom:10px}.ahead h2{margin:0}
 .secno{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--band);color:#fff;font:800 18px "Plus Jakarta Sans"}
 .subh{margin:26px 0 6px}
+#pilotsw .ig.pig{margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.igc.c5{background:linear-gradient(135deg,#475569,#64748b)}.igc.c6{background:linear-gradient(135deg,#065f46,#10b981)}
+.pw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px}@media(max-width:860px){.pw{grid-template-columns:minmax(0,1fr)}}
+#pilotsw .rl{cursor:default}
+.ptl{list-style:none;margin:10px 0 0;padding:0;position:relative}
+.ptl:before{content:"";position:absolute;left:13px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.pt{position:relative;display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:center;margin:0 0 10px}
+.pd{z-index:1;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 13px Inter;color:#fff;background:#c9c3d6}
+.pt.ok .pd{background:#0f766e}.pt.mid .pd{background:#e0a326}
+.ph{display:flex;justify-content:space-between;gap:8px;font-size:13.5px}.ph b{white-space:nowrap;font-variant-numeric:tabular-nums}.ph small{color:var(--mute);font-weight:500}
+.pb .t{height:8px;border-radius:5px;background:color-mix(in srgb,var(--line) 60%,transparent);overflow:hidden;margin-top:4px}.pb .t i{display:block;height:100%;border-radius:5px;background:#c9c3d6}
+.pt.ok .pb .t i{background:#0f766e}.pt.mid .pb .t i{background:#e0a326}
+.fun{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:8px}
+.fu{width:100%;display:grid;grid-template-columns:1fr;justify-items:center;position:relative}
+.fu:before{content:"";display:block;width:var(--w);height:30px;border-radius:8px;background:#c8102e;opacity:var(--o);grid-area:1/1}
+.fv{grid-area:1/1;align-self:center;color:#fff;font:700 13px Inter;z-index:1;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.35)}.fv small{font-weight:500;opacity:.9}
+.fl2{font-size:12px;color:var(--mute);margin-top:2px}
 .rd{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:center;margin:8px 0}
 .rleg{display:flex;flex-direction:column;gap:6px;min-width:200px}
 .rl{all:unset;box-sizing:border-box;display:grid;grid-template-columns:auto 1fr auto auto;gap:8px;align-items:center;padding:8px 10px;border-radius:10px;cursor:pointer;border:1px solid var(--line);font-size:14px}
@@ -719,16 +735,41 @@ render();
 {
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function renderPilot(P){const S=MHR_PILOT.summary(P);const STEPS=['Templat & jadual siap','Senarai peserta & amaran klinikal',`D0 keputusan dihantar (${S.pct}%)`,'Susulan D7–D30','D90 + SUS','Laporan pilot'];
+let PCO=1,PLAST=null;
+function renderPilot(P){PLAST=P;const S=MHR_PILOT.summary(P);const STEPS=['Templat & jadual siap','Senarai peserta & amaran klinikal',`D0 keputusan dihantar (${S.pct}%)`,'Susulan D7–D30','D90 + SUS','Laporan pilot'];
  const src=P.live?`Data langsung dari Google Sheet Pemantauan Digital Nudge · dikemas kini ${esc(P.asOf)}`:`Snapshot ${esc(P.asOf)}${P.error?' (backend belum boleh membaca Sheet pilot)':' (masukkan kod akses untuk data langsung)'}`;
+ const pc=(a,b)=>b?Math.round(100*a/b):0, mh=P.cohorts.find(c=>c.outcome)||{n:0}, O=S.outcome||{done:0,n:0,verified:0,d30Replied:0,pct:0};
+ const card=(cls,ic,big,lab,p,sub)=>`<div class="igc ${cls}"><span class="igi" aria-hidden="true">${ic}</span><b>${big}</b><span>${lab}</span>${p===null?'':`<div class="pg"><i style="width:${Math.min(100,p)}%"></i></div>`}<small>${sub}</small></div>`;
+ const kp=[card('c1','👥',S.n,'peserta pilot',null,P.cohorts.map(c=>`${c.n} ${esc(c.k.replace(/ \(.*\)/,''))}`).join(' · ')),
+  card('c2','📲',S.pct+'%','terima keputusan D0',S.pct,`${S.d0} / ${S.n} peserta`),
+  card('c4','✉️',S.ref,'surat rujukan dihantar',pc(S.ref,mh.n),`${pc(S.ref,mh.n)}% daripada ${mh.n} sederhana + tinggi`),
+  card('c3','🚨',P.urgent,'amaran segera',null,'Telefon peserta dahulu'),
+  card('c5','🗓️',`${P.d0Dated}/${S.n}`,'tarikh D0 diisi',pc(P.d0Dated,S.n),`${pc(P.d0Dated,S.n)}% · perlu untuk jadual susulan`),
+  card('c6','✅',`${O.done}/${O.n}`,'selesai tindakan 90 hari',O.pct,`${O.pct}% · ${O.verified} disahkan dokumen · ${O.d30Replied} balas D30`)].join('');
+ const c=P.cohorts[Math.min(PCO,P.cohorts.length-1)]||P.cohorts[0];
+ const CC={LOW:'#0f766e',MODERATE:'#e0a326',HIGH:'#c8102e','HIGH (pernah MI)':'#7a0a1c'},CL={LOW:'Rendah',MODERATE:'Sederhana',HIGH:'Tinggi','HIGH (pernah MI)':'Tinggi (pernah MI)'};
+ const cats=Object.entries(c.cats||{});let acc=0;const tot=cats.reduce((a,[,v])=>a+v,0)||1;
+ const ring=`conic-gradient(${cats.map(([k,v])=>{const a0=acc;acc+=v;return `${CC[k]||'#9b94ad'} ${(360*a0/tot).toFixed(1)}deg ${(360*acc/tot).toFixed(1)}deg`}).join(',')})`;
+ const sites=Object.entries(c.sites||{}).sort((a,b)=>b[1]-a[1]);
+ const st=v=>{const p=pc(v,c.n);return p>=90?'ok':p>0?'mid':'todo'};
+ const tl=c.steps.map(([l,v],ix)=>`<li class="pt ${st(v)}"><span class="pd">${st(v)==='ok'?'✓':st(v)==='mid'?'…':''}</span><div class="pb"><div class="ph"><span>${esc(l)}</span><b>${v}/${c.n} <small>${pc(v,c.n)}%</small></b></div><div class="t"><i style="width:${pc(v,c.n)}%"></i></div></div></li>`).join('');
+ const fun=c.outcome?[['D0 surat rujukan',(c.steps.find(s=>/surat rujukan/i.test(s[0]))||[0,0])[1]],['D30 soalan susulan',(c.steps.find(s=>/^D30 Soalan/i.test(s[0]))||[0,0])[1]],['D30 jawapan diterima',c.outcome.d30Replied],['Selesai tindakan',c.outcome.done],['Disahkan dokumen',c.outcome.verified]]:null;
  $('#pilotsw').innerHTML=`<span class="badge"><i></i>Pilot draf sedang berjalan dengan baik</span>
  <h2 id="ptitle-sw">Pilot Digital Nudge · Saringan Sarawak (pilot draf)</h2>
  <p class="hint">${src}. Data pilot berasingan daripada analisis RCT. <a href="pilot-slide.html">Buka slaid status pilot ›</a></p>
  <ol class="steps">${STEPS.map((t,i)=>`<li class="${i<S.stage?'done':i===S.stage?'now':''}">${esc(t)}</li>`).join('')}</ol>
- <div class="kpis" style="margin:14px 0 4px"><div class="kpi"><b>${S.n}</b><span>peserta pilot</span></div><div class="kpi hi"><b>${S.pct}%</b><span>terima keputusan D0 (${S.d0}/${S.n})</span></div>
- <div class="kpi"><b>${S.ref}</b><span>surat rujukan dihantar</span></div><div class="kpi ${P.urgent?'warn':''}"><b>${P.urgent}</b><span>amaran segera (telefon dahulu)</span></div>
- <div class="kpi ${P.d0Dated<S.n?'warn':''}"><b>${P.d0Dated}/${S.n}</b><span>tarikh D0 diisi (perlu untuk jadual susulan)</span></div>${S.outcome?`<div class="kpi"><b>${S.outcome.done}/${S.outcome.n}</b><span>sederhana + tinggi selesai tindakan 90 hari (${S.outcome.pct}%; ${S.outcome.verified} disahkan dokumen, ${S.outcome.d30Replied} balas D30)</span></div>`:''}</div>
- <div class="pgrid">${P.cohorts.map(c=>`<div><h3>${esc(c.k)} · ${c.n} peserta</h3>${S.sub(c)?`<p class="hint">${esc(S.sub(c))}</p>`:''}${S.sites(c)?`<p class="hint">Tapak: ${esc(S.sites(c))}</p>`:''}${c.steps.map(([l,v])=>`<div class="prow"><span>${esc(l)}</span><b>${v}/${c.n}</b><div class="t ${v?'':'todo'}"><i style="width:${(100*v/Math.max(c.n,1)).toFixed(1)}%"></i></div></div>`).join('')}</div>`).join('')}</div>`}
+ <div class="ig pig">${kp}</div>
+ <div class="sx-bar"><div class="seg" role="group" aria-label="Kohort">${P.cohorts.map((x,ix)=>`<button type="button" data-co="${ix}" aria-pressed="${x===c}">${esc(x.k)} · ${x.n}</button>`).join('')}</div></div>
+ <div class="pw">
+ <div class="card"><h3>Profil kohort</h3>
+  <div class="rd"><div class="ring big" style="background:${ring}"><span><b>${c.n}</b><small>peserta</small></span></div>
+  <div class="rleg">${cats.map(([k,v])=>`<div class="rl"><span class="dot" style="background:${CC[k]||'#9b94ad'}"></span><span>${CL[k]||esc(k)}</span><b>${v}</b><small>${pc(v,tot)}%</small></div>`).join('')}</div></div>
+  <h3 style="margin-top:14px">Tapak</h3>${sites.map(([k,v])=>`<div class="sbar"><span>${esc(k)}</span><div class="t"><i style="width:${pc(v,c.n)}%;background:#0f766e"></i></div><span class="v">${v} <small>(${pc(v,c.n)}%)</small></span></div>`).join('')}
+  ${fun?`<h3 style="margin-top:16px">Corong hasil 90 hari</h3><p class="hint" style="margin:0">Daripada ${c.n} peserta sederhana + tinggi.</p>${fun.map(([l,v],ix)=>`<div class="sbar"><span>${ix+1}. ${l}</span><div class="t"><i style="width:${pc(v,c.n)}%;background:#c8102e;opacity:${(1-ix*.15).toFixed(2)}"></i></div><span class="v">${v} <small>(${pc(v,c.n)}%)</small></span></div>`).join('')}`:''}
+ </div>
+ <div class="card"><div class="sth"><h3>Garis masa susulan</h3><span class="hint"><span class="dot" style="background:#0f766e"></span>≥90% <span class="dot" style="background:#e0a326"></span>sedang berjalan <span class="dot" style="background:#c9c3d6"></span>belum</span></div><ol class="ptl">${tl}</ol></div>
+ </div>`;
+ document.querySelectorAll('#pilotsw [data-co]').forEach(b=>b.addEventListener('click',()=>{PCO=+b.dataset.co;renderPilot(PLAST)}))}
 const loadPilot=async()=>renderPilot(await MHR_PILOT.load());
 renderPilot(MHR_PILOT.SNAPSHOT);loadPilot();
 document.getElementById('keysave')?.addEventListener('click',()=>setTimeout(loadPilot,50));
