@@ -5,9 +5,9 @@
 window.MHR_PILOT = (function () {
   const SNAPSHOT = { asOf: '2026-12-31', live: false, urgent: 2, d0Dated: 0, cohorts: [
     { k: 'Risiko rendah (LOW)', n: 48, cats: { LOW: 48 }, sites: { 'Rumah panjang Lubok Antu': 40, Engkilili: 8 },
-      steps: [['D0 Pautan keputusan', 48], ['D0 Mesej risiko rendah', 48], ['D7 Tip berjalan', 48], ['D14 Cabaran minuman', 48], ['D28 Semakan dihantar', 48], ['D28 Jawapan diterima', 17], ['D35 Tip sayur', 48], ['D49 Tip tidur', 48], ['D56 Semakan dihantar', 48], ['D56 Jawapan diterima', 13], ['D70 Tip tabiat sihat', 37], ['D90 Maklum balas akhir', 37], ['D90 Pautan SUS', 37], ['SUS dilengkapkan', 0]] },
+      steps: [['D0 Pautan keputusan', 48], ['D0 Mesej risiko rendah', 48], ['D7 Tip berjalan', 48], ['D14 Cabaran minuman', 48], ['D28 Semakan dihantar', 48], ['D28 Jawapan diterima', 17], ['D35 Tip sayur', 48], ['D49 Tip tidur', 48], ['D56 Semakan dihantar', 48], ['D56 Jawapan diterima', 13], ['D70 Tip tabiat sihat', 37], ['D90 Maklum balas akhir', 37], ['D90 Pautan SUS', 37], ['D90 Jawapan diterima', 7], ['SUS dilengkapkan', 1]] },
     { k: 'Sederhana + Tinggi', n: 53, cats: { MODERATE: 25, HIGH: 25, 'HIGH (pernah MI)': 3 }, sites: { 'Rumah panjang Lubok Antu': 45, Engkilili: 8 },
-      steps: [['D0 Pautan keputusan', 48], ['D0 Surat rujukan', 48], ['D30 Soalan susulan', 48], ['D30 Jawapan diterima', 17], ['Lokasi pemeriksaan dilaporkan', 4], ['Dokumen dimuat naik', 1], ['D90 Soalan akhir', 47], ['D90 Jawapan diterima', 6], ['D90 Pautan SUS', 47], ['SUS dilengkapkan', 0]],
+      steps: [['D0 Pautan keputusan', 48], ['D0 Surat rujukan', 48], ['D30 Soalan susulan', 48], ['D30 Jawapan diterima', 17], ['Lokasi pemeriksaan dilaporkan', 4], ['Dokumen dimuat naik', 1], ['D90 Soalan akhir', 47], ['D90 Jawapan diterima', 11], ['D90 Pautan SUS', 47], ['SUS dilengkapkan', 0]],
       outcome: { d30Replied: 17, done: 11, verified: 1 } }] };
   function summary(P) {
     const n = P.cohorts.reduce((a, c) => a + c.n, 0);
